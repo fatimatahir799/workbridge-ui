@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBridge Pakistan — Full UI Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Epilogue:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   BASE VARIABLES & RESET
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Epilogue:wght@700;800&display=swap');
+
+:root {
+  --mint: #A1E3D8;
+  --mint-light: #C4F0E9;
+  --mint-dark: #7BC9BC;
+  --charcoal: #333333;
+  --charcoal-light: #4A4A4A;
+  --light-grey: #F1F1F1;
+  --surface: #FFFFFF;
+  --text-primary: #2D2D2D;
+  --text-secondary: #6B6B6B;
+  --success: #5FCFA0;
+  --danger: #E74C3C;
+  --warning: #F39C12;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--light-grey);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* NAVBAR */
+header {
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(161,227,216,0.3);
+  position: sticky; top: 0; z-index: 100;
+}
+nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 40px; height: 40px; background: var(--mint); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.logo-text { font-size: 20px; font-weight: 800; font-family: 'Epilogue', sans-serif; color: var(--charcoal); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 14px; transition: color 0.2s; }
+.nav-links a:hover { color: var(--mint-dark); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn-voice { background: var(--mint); color: var(--charcoal); border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.btn-outline { border: 2px solid var(--charcoal); color: var(--charcoal); background: transparent; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; }
+.btn-dark { background: var(--charcoal); color: white; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; }
+.btn-dark:hover { background: var(--charcoal-light); }
+
+/* BUTTONS */
+.btn-primary { background: var(--charcoal); color: white; padding: 14px 32px; border-radius: 10px; border: none; font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-primary:hover { background: var(--charcoal-light); transform: translateY(-1px); }
+.btn-secondary { background: var(--mint); color: var(--charcoal); padding: 14px 32px; border-radius: 10px; border: none; font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-secondary:hover { background: var(--mint-dark); transform: translateY(-1px); }
+.btn-sm { padding: 8px 18px; font-size: 13px; border-radius: 8px; }
+.btn-danger { background: var(--danger); color: white; }
+
+/* SECTION */
+.section { padding: 80px 0; }
+.section-white { background: var(--surface); }
+.section-grey { background: var(--light-grey); }
+.section-dark { background: var(--charcoal); color: white; }
+
+.section-label { display: inline-block; background: var(--mint-light); color: var(--charcoal); padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.section-title { font-size: 42px; font-weight: 800; font-family: 'Epilogue', sans-serif; color: var(--charcoal); margin-bottom: 16px; letter-spacing: -1px; }
+.section-sub { font-size: 18px; color: var(--text-secondary); max-width: 600px; line-height: 1.7; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header .section-sub { margin: 0 auto; }
+
+/* CARDS */
+.card { background: var(--surface); border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(51,51,51,0.06); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #d4f5e5; color: #1a7a4a; }
+.badge-red { background: #fde8e8; color: #c0392b; }
+.badge-yellow { background: #fef3cd; color: #856404; }
+.badge-mint { background: var(--mint-light); color: var(--charcoal); }
+
+/* FORM */
+.form-group { margin-bottom: 20px; }
+label { font-size: 14px; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; padding: 12px 16px; border: 2px solid #E8E8E8; border-radius: 10px;
+  font-size: 15px; font-family: 'Inter', sans-serif; color: var(--text-primary);
+  background: white; transition: border-color 0.2s; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--mint-dark); }
+textarea { resize: vertical; min-height: 100px; }
+
+/* FOOTER */
+footer { background: var(--charcoal); color: white; padding: 60px 0 30px; }
+.footer-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; margin-bottom: 40px; }
+.footer-col h4 { font-size: 15px; font-weight: 700; margin-bottom: 16px; color: var(--mint); }
+.footer-col p, .footer-col a { font-size: 14px; color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 8px; }
+.footer-col a:hover { color: var(--mint); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+.footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+
+/* =========================================
+   SHOWCASE SHELL
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: #161616;
+  border-right: 1px solid #2a2a2a;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  background: #A1E3D8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.brand-name {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.sidebar-subtitle {
+  font-size: 11px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.sidebar-nav {
+  padding: 12px 0;
+  flex: 1;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 20px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #aaa;
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+}
+
+.nav-item:hover {
+  color: #fff;
+  background: #222;
+}
+
+.nav-item.active {
+  color: #A1E3D8;
+  border-left-color: #A1E3D8;
+  background: rgba(161, 227, 216, 0.08);
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #2a2a2a;
+  font-size: 11px;
+  color: #555;
+}
+
+/* ---- MAIN CONTENT ---- */
+#main {
+  margin-left: 240px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+/* ---- TOP BAR ---- */
+#topbar {
+  background: #161616;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.topbar-badge {
+  background: #A1E3D8;
+  color: #333;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.topbar-pill {
+  background: #222;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---- PAGE SECTIONS ---- */
+.pages-container {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.page-section {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+  border: 1px solid #2a2a2a;
+  scroll-margin-top: 80px;
+}
+
+.page-label {
+  background: #1e1e1e;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.page-icon {
+  font-size: 16px;
+}
+
+.page-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  flex: 1;
+}
+
+.page-num {
+  font-size: 11px;
+  color: #555;
+  font-weight: 500;
+}
+
+.page-frame {
+  background: #f1f1f1;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hide sticky headers inside frames so they don't interfere */
+.page-frame header {
+  position: relative !important;
+  top: auto !important;
+}
+
+/* =========================================
+   PAGE-SPECIFIC INLINE STYLES (scoped)
+   ========================================= */
+
+/* === Homepage === */
+#page-01_homepage .page-frame { /* scoped */ }
+
+.hero { padding: 90px 0 100px; background: linear-gradient(180deg, #fff 0%, var(--light-grey) 100%); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.hero h1 { font-size: 58px; font-weight: 800; font-family: 'Epilogue', sans-serif; color: var(--charcoal); line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; }
+.hero h1 span { color: var(--mint-dark); }
+.hero p { font-size: 18px; color: var(--text-secondary); margin-bottom: 32px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 14px; margin-bottom: 32px; }
+.trust-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.trust-badge { background: var(--mint-light); color: var(--charcoal); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.hero-visual { background: white; border-radius: 20px; padding: 12px; box-shadow: 0 20px 60px rgba(51,51,51,0.1); }
+.dash-inner { background: var(--light-grey); border-radius: 12px; padding: 28px; }
+.dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.dash-title { font-size: 18px; font-weight: 700; font-family: 'Epilogue',sans-serif; color: var(--charcoal); }
+.live-dot { width:8px;height:8px;background:var(--success);border-radius:50%;animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.5} }
+.live-badge { display:flex;align-items:center;gap:6px;background:var(--mint-light);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600; }
+.metric { background:white;border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px; }
+.metric h4 { font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px; }
+.metric-num { font-size:32px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+.metric-icon { width:40px;height:40px;background:var(--mint);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px; }
+.offer-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:28px; }
+.offer-card { background:var(--light-grey);border-radius:16px;padding:36px 28px;transition:all 0.3s; }
+.offer-card:hover { background:var(--mint-light);transform:translateY(-6px);box-shadow:0 16px 40px rgba(161,227,216,0.2); }
+.offer-icon { width:60px;height:60px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px; }
+.offer-card h3 { font-size:20px;font-weight:700;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:10px; }
+.offer-card p { font-size:14px;color:var(--text-secondary);line-height:1.7; }
+.offer-list { list-style:none;margin-top:12px; }
+.offer-list li { font-size:13px;color:var(--text-secondary);padding:4px 0;display:flex;align-items:center;gap:6px; }
+.offer-list li::before { content:'✓';color:var(--success);font-weight:700; }
+.steps-tabs { display:flex;gap:0;background:var(--light-grey);border-radius:10px;padding:4px;width:fit-content;margin:0 auto 40px; }
+.tab-btn { padding:10px 28px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:var(--text-secondary);transition:all 0.2s; }
+.tab-btn.active { background:var(--charcoal);color:white; }
+.steps-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:20px; }
+.step-card { text-align:center;padding:28px 20px; }
+.step-num { width:48px;height:48px;background:var(--charcoal);color:var(--mint);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;font-family:'Epilogue',sans-serif;margin:0 auto 16px; }
+.step-card h4 { font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:8px; }
+.step-card p { font-size:13px;color:var(--text-secondary); }
+.services-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:16px; }
+.service-card { background:white;border-radius:14px;padding:24px;text-align:center;transition:all 0.2s;cursor:pointer; }
+.service-card:hover { background:var(--mint-light);transform:translateY(-4px); }
+.service-card .icon { font-size:36px;margin-bottom:10px; }
+.service-card p { font-size:13px;font-weight:600;color:var(--charcoal); }
+.stats-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center; }
+.stat h3 { font-size:52px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--mint);margin-bottom:8px; }
+.stat p { font-size:16px;opacity:0.8; }
+.testimonials-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px; }
+.testi-card { background:white;border-radius:16px;padding:28px;box-shadow:0 4px 16px rgba(51,51,51,0.06); }
+.testi-stars { color:#F39C12;font-size:16px;margin-bottom:12px; }
+.testi-text { font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;font-style:italic; }
+.testi-author { display:flex;align-items:center;gap:10px; }
+.testi-avatar { width:40px;height:40px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--charcoal); }
+.testi-name { font-size:14px;font-weight:700;color:var(--charcoal); }
+.testi-role { font-size:12px;color:var(--text-secondary); }
+.faq-item { border-bottom:1px solid #eee; }
+.faq-q { width:100%;text-align:left;padding:18px 0;background:none;border:none;font-size:16px;font-weight:600;color:var(--charcoal);cursor:pointer;display:flex;justify-content:space-between; }
+.faq-a { font-size:14px;color:var(--text-secondary);line-height:1.7;padding-bottom:16px;display:none; }
+.faq-a.open { display:block; }
+.cta-section { background:var(--charcoal);padding:80px 0;text-align:center; }
+.cta-section h2 { font-size:42px;font-weight:800;font-family:'Epilogue',sans-serif;color:white;margin-bottom:12px; }
+.cta-section p { font-size:18px;color:rgba(255,255,255,0.7);margin-bottom:32px; }
+.cta-btns { display:flex;gap:16px;justify-content:center; }
+
+
+/* === Worker Register === */
+#page-02_worker_register .page-frame { /* scoped */ }
+
+.reg-page { min-height: 100vh; background: var(--light-grey); padding: 60px 0; }
+.reg-card { background: white; border-radius: 20px; padding: 48px; max-width: 760px; margin: 0 auto; box-shadow: 0 8px 40px rgba(51,51,51,0.08); }
+.reg-header { text-align: center; margin-bottom: 40px; }
+.reg-header h1 { font-size: 32px; font-weight: 800; font-family: 'Epilogue',sans-serif; color: var(--charcoal); margin-bottom: 8px; }
+.reg-header p { color: var(--text-secondary); font-size: 15px; }
+.progress-bar { display: flex; gap: 0; margin-bottom: 40px; }
+.progress-step { flex: 1; text-align: center; position: relative; }
+.progress-step::after { content:''; position:absolute; top:16px; left:50%; width:100%; height:2px; background:#E8E8E8; z-index:0; }
+.progress-step:last-child::after { display:none; }
+.step-circle { width:32px; height:32px; border-radius:50%; border:2px solid #E8E8E8; background:white; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; margin:0 auto 8px; position:relative; z-index:1; color:var(--text-secondary); }
+.progress-step.active .step-circle { background:var(--charcoal); border-color:var(--charcoal); color:white; }
+.progress-step.done .step-circle { background:var(--success); border-color:var(--success); color:white; }
+.step-label { font-size:11px; color:var(--text-secondary); font-weight:500; }
+.progress-step.active .step-label { color:var(--charcoal); font-weight:700; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; }
+.form-grid .full { grid-column: 1/-1; }
+.section-divider { font-size:13px; font-weight:700; color:var(--charcoal); text-transform:uppercase; letter-spacing:0.5px; padding: 20px 0 8px; border-top:1px solid #eee; margin-top:8px; }
+.optional-tag { font-size:11px; color:var(--text-secondary); font-weight:400; text-transform:none; letter-spacing:0; }
+.service-options { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.service-opt { border:2px solid #E8E8E8; border-radius:10px; padding:14px; text-align:center; cursor:pointer; transition:all 0.2s; }
+.service-opt:hover { border-color:var(--mint-dark); }
+.service-opt.selected { border-color:var(--mint-dark); background:var(--mint-light); }
+.service-opt .svc-icon { font-size:28px; margin-bottom:6px; }
+.service-opt p { font-size:13px; font-weight:600; color:var(--charcoal); }
+.day-slots { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.day-btn { padding:8px 14px; border:2px solid #E8E8E8; border-radius:8px; background:white; font-size:13px; font-weight:600; cursor:pointer; color:var(--text-secondary); transition:all 0.2s; }
+.day-btn.selected { border-color:var(--charcoal); background:var(--charcoal); color:white; }
+.upload-box { border:2px dashed #E8E8E8; border-radius:12px; padding:32px; text-align:center; cursor:pointer; transition:all 0.2s; }
+.upload-box:hover { border-color:var(--mint-dark); background:var(--mint-light); }
+.upload-box p { font-size:14px; color:var(--text-secondary); margin-top:8px; }
+.upload-box .upload-icon { font-size:36px; }
+.form-actions { display:flex; justify-content:space-between; align-items:center; margin-top:32px; padding-top:24px; border-top:1px solid #eee; }
+.note { font-size:12px; color:var(--text-secondary); background:var(--mint-light); padding:10px 14px; border-radius:8px; margin-bottom:20px; }
+
+
+/* === OTP Verification === */
+#page-03_otp .page-frame { /* scoped */ }
+
+.otp-page { min-height:100vh;background:var(--light-grey);display:flex;align-items:center;justify-content:center;padding:40px 24px; }
+.otp-card { background:white;border-radius:20px;padding:52px 48px;max-width:480px;width:100%;box-shadow:0 12px 48px rgba(51,51,51,0.1);text-align:center; }
+.otp-icon { font-size:64px;margin-bottom:20px; }
+.otp-card h2 { font-size:28px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:10px; }
+.otp-card p { font-size:15px;color:var(--text-secondary);margin-bottom:32px;line-height:1.6; }
+.otp-inputs { display:flex;gap:12px;justify-content:center;margin-bottom:24px; }
+.otp-inputs input { width:56px;height:66px;text-align:center;font-size:26px;font-weight:800;border:2px solid #E8E8E8;border-radius:12px;font-family:'Epilogue',sans-serif;color:var(--charcoal);outline:none;transition:border-color 0.2s; }
+.otp-inputs input:focus { border-color:var(--mint-dark); }
+.timer { font-size:14px;color:var(--text-secondary);margin-bottom:20px; }
+.timer span { color:var(--danger);font-weight:700; }
+.resend { font-size:13px;color:var(--text-secondary);margin-top:14px; }
+.resend a { color:var(--mint-dark);font-weight:600;text-decoration:none; }
+.attempts { font-size:12px;color:var(--text-secondary);background:var(--light-grey);padding:8px 16px;border-radius:20px;margin-top:12px;display:inline-block; }
+
+
+/* === Worker Dashboard === */
+#page-04_worker_dashboard .page-frame { /* scoped */ }
+
+.dash-layout { display:grid; grid-template-columns:260px 1fr; min-height:calc(100vh - 72px); }
+.sidebar { background:var(--charcoal); padding:32px 20px; }
+.sidebar-profile { text-align:center; margin-bottom:32px; }
+.avatar { width:72px;height:72px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--charcoal);margin:0 auto 12px; }
+.sidebar-name { font-size:16px;font-weight:700;color:white;margin-bottom:4px; }
+.sidebar-role { font-size:12px;color:rgba(255,255,255,0.6); }
+.avail-toggle { margin:16px 0; }
+.toggle-label { font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:8px;text-align:center; }
+.toggle-wrap { display:flex;align-items:center;justify-content:center;gap:10px; }
+.toggle-track { width:52px;height:28px;border-radius:14px;background:#E74C3C;position:relative;cursor:pointer;transition:background 0.3s; }
+.toggle-track.on { background:var(--success); }
+.toggle-thumb { width:22px;height:22px;border-radius:50%;background:white;position:absolute;top:3px;left:3px;transition:left 0.3s; }
+.toggle-track.on .toggle-thumb { left:27px; }
+.toggle-status { font-size:13px;font-weight:600; }
+.avail-on { color:var(--mint); }
+.avail-off { color:#E74C3C; }
+.sidebar-nav { list-style:none; }
+.sidebar-nav li a { display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s;margin-bottom:4px; }
+.sidebar-nav li a:hover, .sidebar-nav li a.active { background:rgba(161,227,216,0.15);color:var(--mint); }
+.sidebar-nav li a .icon { font-size:18px; }
+.main-content { padding:32px; background:var(--light-grey); }
+.page-title { font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:6px; }
+.page-sub { font-size:14px;color:var(--text-secondary);margin-bottom:28px; }
+.stats-row { display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px; }
+.stat-card { background:white;border-radius:14px;padding:20px;display:flex;justify-content:space-between;align-items:center; }
+.stat-card h4 { font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px; }
+.stat-num { font-size:28px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+.stat-icon { width:44px;height:44px;background:var(--mint-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px; }
+.section-title-sm { font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:16px; }
+.job-card { background:white;border-radius:14px;padding:20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center; }
+.job-info h4 { font-size:15px;font-weight:700;color:var(--charcoal);margin-bottom:4px; }
+.job-info p { font-size:13px;color:var(--text-secondary); }
+.job-meta { display:flex;gap:8px;align-items:center;margin-top:6px; }
+.job-actions { display:flex;gap:8px; }
+.btn-accept { background:var(--success);color:white;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer; }
+.btn-reject { background:var(--light-grey);color:var(--charcoal);border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer; }
+.notif-card { background:white;border-radius:14px;padding:16px 20px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;border-left:4px solid var(--mint); }
+.notif-icon { font-size:22px;flex-shrink:0; }
+.notif-text h4 { font-size:14px;font-weight:600;color:var(--charcoal);margin-bottom:3px; }
+.notif-text p { font-size:13px;color:var(--text-secondary); }
+.notif-time { font-size:11px;color:var(--text-secondary);margin-top:4px; }
+.quick-btns { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px; }
+.quick-btn { background:white;border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.2s;text-decoration:none;display:block; }
+.quick-btn:hover { background:var(--mint-light);transform:translateY(-3px); }
+.quick-btn .q-icon { font-size:32px;margin-bottom:8px; }
+.quick-btn p { font-size:13px;font-weight:600;color:var(--charcoal); }
+
+
+/* === Worker Profile === */
+#page-05_worker_profile .page-frame { /* scoped */ }
+
+.profile-layout { display:grid; grid-template-columns:300px 1fr; gap:28px; padding:32px; background:var(--light-grey); min-height:calc(100vh - 72px); }
+.profile-card { background:white; border-radius:16px; padding:28px; text-align:center; height:fit-content; }
+.profile-avatar { width:90px;height:90px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:var(--charcoal);margin:0 auto 16px; }
+.profile-name { font-size:22px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:4px; }
+.profile-service { font-size:14px;color:var(--text-secondary);margin-bottom:12px; }
+.rating-display { font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:16px; }
+.profile-stats { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px; }
+.p-stat { background:var(--light-grey);border-radius:10px;padding:14px;text-align:center; }
+.p-stat h4 { font-size:11px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;margin-bottom:4px; }
+.p-stat p { font-size:20px;font-weight:800;color:var(--charcoal);font-family:'Epilogue',sans-serif; }
+.services-tags { display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px; }
+.svc-tag { background:var(--mint-light);color:var(--charcoal);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600; }
+.edit-section { background:white;border-radius:16px;padding:28px; }
+.section-divider { font-size:13px;font-weight:700;color:var(--charcoal);text-transform:uppercase;letter-spacing:0.5px;padding:20px 0 12px;border-top:1px solid #eee;margin-top:8px; }
+.form-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px 20px; }
+.form-grid .full { grid-column:1/-1; }
+.pricing-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+.price-card { border:2px solid #E8E8E8;border-radius:12px;padding:16px;text-align:center; }
+.price-card label { font-size:12px;color:var(--text-secondary);display:block;margin-bottom:8px; }
+.price-card input { border:none;font-size:20px;font-weight:800;color:var(--charcoal);text-align:center;font-family:'Epilogue',sans-serif;width:100%;outline:none; }
+.day-slots { display:flex;gap:8px;flex-wrap:wrap; }
+.day-btn { padding:8px 14px;border:2px solid var(--charcoal);border-radius:8px;background:var(--charcoal);color:white;font-size:13px;font-weight:600;cursor:pointer; }
+.day-btn.off { background:white;color:var(--text-secondary);border-color:#E8E8E8; }
+.save-bar { display:flex;justify-content:flex-end;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid #eee; }
+
+
+/* === Employer Register === */
+#page-06_employer_register .page-frame { /* scoped */ }
+
+.auth-page { min-height:100vh; background:var(--light-grey); display:flex; align-items:center; justify-content:center; padding:60px 24px; }
+.auth-grid { display:grid; grid-template-columns:1fr 1fr; max-width:960px; width:100%; background:white; border-radius:20px; overflow:hidden; box-shadow:0 12px 48px rgba(51,51,51,0.1); }
+.auth-left { background:var(--charcoal); padding:60px 48px; display:flex; flex-direction:column; justify-content:center; }
+.auth-left h2 { font-size:36px;font-weight:800;font-family:'Epilogue',sans-serif;color:white;margin-bottom:16px;line-height:1.2; }
+.auth-left h2 span { color:var(--mint); }
+.auth-left p { font-size:15px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:32px; }
+.benefit-list { list-style:none; }
+.benefit-list li { font-size:14px;color:rgba(255,255,255,0.8);padding:8px 0;display:flex;align-items:center;gap:10px; }
+.benefit-list li::before { content:'✓';color:var(--mint);font-weight:700;font-size:16px; }
+.auth-right { padding:48px; }
+.auth-right h2 { font-size:28px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:6px; }
+.auth-right p { font-size:14px;color:var(--text-secondary);margin-bottom:28px; }
+.form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+.auth-footer { text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary); }
+.auth-footer a { color:var(--mint-dark);font-weight:600;text-decoration:none; }
+.pass-hint { font-size:11px;color:var(--text-secondary);margin-top:4px; }
+.divider { display:flex;align-items:center;gap:12px;margin:20px 0; }
+.divider span { flex:1;height:1px;background:#eee; }
+.divider p { font-size:12px;color:var(--text-secondary); }
+
+
+/* === Login === */
+#page-07_login .page-frame { /* scoped */ }
+
+.auth-page { min-height:100vh;background:var(--light-grey);display:flex;align-items:center;justify-content:center;padding:60px 24px; }
+.login-card { background:white;border-radius:20px;padding:48px;max-width:440px;width:100%;box-shadow:0 12px 48px rgba(51,51,51,0.1); }
+.login-logo { text-align:center;margin-bottom:32px; }
+.role-tabs { display:grid;grid-template-columns:1fr 1fr;background:var(--light-grey);border-radius:10px;padding:4px;margin-bottom:28px; }
+.role-tab { padding:10px;text-align:center;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-secondary);border:none;background:transparent;transition:all 0.2s; }
+.role-tab.active { background:var(--charcoal);color:white; }
+.forgot { text-align:right;font-size:13px;margin-top:-10px;margin-bottom:16px; }
+.forgot a { color:var(--mint-dark);text-decoration:none;font-weight:600; }
+.auth-footer { text-align:center;margin-top:20px;font-size:14px;color:var(--text-secondary); }
+.auth-footer a { color:var(--mint-dark);font-weight:600;text-decoration:none; }
+.divider { display:flex;align-items:center;gap:12px;margin:20px 0; }
+.divider span { flex:1;height:1px;background:#eee; }
+.divider p { font-size:12px;color:var(--text-secondary);white-space:nowrap; }
+
+
+/* === Find Workers === */
+#page-08_find_workers .page-frame { /* scoped */ }
+
+.find-layout { display:grid; grid-template-columns:280px 1fr; gap:28px; padding:32px; background:var(--light-grey); min-height:calc(100vh - 72px); }
+.filter-panel { background:white; border-radius:16px; padding:24px; height:fit-content; }
+.filter-panel h3 { font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:20px; }
+.filter-group { margin-bottom:20px; }
+.filter-group label { font-size:13px;font-weight:600;color:var(--charcoal);display:block;margin-bottom:8px; }
+.filter-group select, .filter-group input { padding:10px 14px;font-size:14px; }
+.avail-filters { display:flex;flex-direction:column;gap:8px; }
+.avail-opt { display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px; }
+.results-area {}
+.results-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:20px; }
+.results-header h2 { font-size:20px;font-weight:700;color:var(--charcoal); }
+.results-count { font-size:14px;color:var(--text-secondary); }
+.sort-select { padding:8px 14px;border:2px solid #E8E8E8;border-radius:8px;font-size:13px;font-weight:600; }
+.workers-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.worker-card { background:white;border-radius:16px;padding:24px;transition:all 0.2s;cursor:pointer; }
+.worker-card:hover { transform:translateY(-4px);box-shadow:0 12px 32px rgba(51,51,51,0.1); }
+.wc-top { display:flex;gap:14px;align-items:flex-start;margin-bottom:16px; }
+.wc-avatar { width:56px;height:56px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--charcoal);flex-shrink:0; }
+.wc-info h4 { font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:3px; }
+.wc-info p { font-size:13px;color:var(--text-secondary);margin-bottom:6px; }
+.wc-rating { font-size:13px;font-weight:600;color:var(--charcoal); }
+.wc-services { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px; }
+.wc-service { background:var(--mint-light);color:var(--charcoal);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600; }
+.wc-meta { display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #F1F1F1; }
+.wc-location { font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:4px; }
+.wc-actions { display:flex;gap:8px; }
+.btn-hire { background:var(--charcoal);color:white;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer; }
+.btn-msg { background:var(--mint-light);color:var(--charcoal);border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer; }
+
+
+/* === Worker Public Profile === */
+#page-09_worker_public .page-frame { /* scoped */ }
+
+.pub-layout { display:grid;grid-template-columns:340px 1fr;gap:28px;padding:32px;background:var(--light-grey);min-height:calc(100vh - 72px); }
+.pub-sidebar { display:flex;flex-direction:column;gap:16px; }
+.pub-card { background:white;border-radius:16px;padding:28px;text-align:center; }
+.pub-avatar { width:100px;height:100px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--charcoal);margin:0 auto 16px; }
+.pub-name { font-size:24px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:4px; }
+.pub-sub { font-size:14px;color:var(--text-secondary);margin-bottom:12px; }
+.pub-rating { font-size:20px;font-weight:700;margin-bottom:12px; }
+.pub-stats { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0; }
+.pub-stat { background:var(--light-grey);border-radius:10px;padding:12px;text-align:center; }
+.pub-stat h4 { font-size:10px;color:var(--text-secondary);text-transform:uppercase;font-weight:600;margin-bottom:4px; }
+.pub-stat p { font-size:18px;font-weight:800;color:var(--charcoal);font-family:'Epilogue',sans-serif; }
+.svc-tag { background:var(--mint-light);color:var(--charcoal);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600; display:inline-flex;align-items:center;gap:4px;margin:3px; }
+.action-card { background:white;border-radius:16px;padding:24px; }
+.action-card h3 { font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:16px; }
+.price-row { display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F1F1F1; }
+.price-row:last-child { border-bottom:none; }
+.price-label { font-size:13px;color:var(--text-secondary); }
+.price-val { font-size:16px;font-weight:700;color:var(--charcoal); }
+.avail-days { display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px; }
+.day-chip { padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--mint-light);color:var(--charcoal); }
+.day-chip.off { background:#F1F1F1;color:var(--text-secondary); }
+.main-area {}
+.section-card { background:white;border-radius:16px;padding:28px;margin-bottom:16px; }
+.section-card h3 { font-size:18px;font-weight:700;color:var(--charcoal);margin-bottom:16px; }
+.review-card { border-bottom:1px solid #F1F1F1;padding:16px 0; }
+.review-card:last-child { border-bottom:none; }
+.review-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:6px; }
+.review-author { font-size:14px;font-weight:700;color:var(--charcoal); }
+.review-stars { font-size:14px;color:#F39C12; }
+.review-text { font-size:13px;color:var(--text-secondary);line-height:1.6; }
+.review-date { font-size:11px;color:var(--text-secondary);margin-top:4px; }
+
+
+/* === Post a Job === */
+#page-10_post_job .page-frame { /* scoped */ }
+
+.job-page { padding:40px 0; background:var(--light-grey); min-height:calc(100vh - 72px); }
+.job-grid { display:grid; grid-template-columns:1fr 380px; gap:28px; }
+.job-form { background:white; border-radius:16px; padding:36px; }
+.job-form h2 { font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:6px; }
+.job-form .sub { font-size:14px;color:var(--text-secondary);margin-bottom:28px; }
+.worker-strip { display:flex;align-items:center;gap:14px;background:var(--mint-light);border-radius:12px;padding:16px;margin-bottom:28px; }
+.ws-avatar { width:48px;height:48px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--charcoal); }
+.ws-info h4 { font-size:15px;font-weight:700;color:var(--charcoal); }
+.ws-info p { font-size:13px;color:var(--text-secondary); }
+.hire-types { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px; }
+.hire-type { border:2px solid #E8E8E8;border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all 0.2s; }
+.hire-type.selected { border-color:var(--charcoal);background:var(--charcoal);color:white; }
+.hire-type .ht-icon { font-size:24px;margin-bottom:4px; }
+.hire-type p { font-size:12px;font-weight:600; }
+.cost-display { background:var(--charcoal);border-radius:12px;padding:20px;margin-top:20px; }
+.cost-label { font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:4px; }
+.cost-amount { font-size:36px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--mint); }
+.cost-breakdown { font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px; }
+.summary-card { background:white;border-radius:16px;padding:24px;height:fit-content; }
+.summary-card h3 { font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:16px; }
+.sum-row { display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F1F1F1;font-size:14px; }
+.sum-row:last-child { border-bottom:none; }
+.sum-label { color:var(--text-secondary); }
+.sum-val { font-weight:600;color:var(--charcoal); }
+.sum-total { font-size:18px;font-weight:800;color:var(--charcoal);font-family:'Epilogue',sans-serif; }
+.char-count { font-size:11px;color:var(--text-secondary);text-align:right;margin-top:4px; }
+
+
+/* === Jobs (Employer) === */
+#page-11_job_employer .page-frame { /* scoped */ }
+
+.jobs-page { padding:32px; background:var(--light-grey); min-height:calc(100vh - 72px); }
+.page-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:28px; }
+.page-header h1 { font-size:28px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+.status-tabs { display:flex;gap:4px;background:white;padding:4px;border-radius:10px;margin-bottom:24px; }
+.status-tab { padding:8px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text-secondary);transition:all 0.2s; }
+.status-tab.active { background:var(--charcoal);color:white; }
+.job-table { background:white;border-radius:16px;overflow:hidden; }
+.table-header { display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1.2fr;padding:14px 20px;background:var(--light-grey);font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px; }
+.table-row { display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1.2fr;padding:16px 20px;border-bottom:1px solid #F1F1F1;align-items:center;transition:background 0.15s; }
+.table-row:hover { background:#FAFAFA; }
+.table-row:last-child { border-bottom:none; }
+.job-name { font-size:14px;font-weight:700;color:var(--charcoal); }
+.job-date { font-size:13px;color:var(--text-secondary); }
+.job-worker { display:flex;align-items:center;gap:8px; }
+.mini-av { width:28px;height:28px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--charcoal); }
+.worker-name { font-size:13px;font-weight:600;color:var(--charcoal); }
+.action-btns { display:flex;gap:6px; }
+.btn-sm-act { padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;border:none;cursor:pointer; }
+.btn-cancel { background:#fde8e8;color:#c0392b; }
+.btn-confirm { background:#d4f5e5;color:#1a7a4a; }
+.btn-rate { background:var(--mint-light);color:var(--charcoal); }
+.btn-chat { background:var(--light-grey);color:var(--charcoal); }
+.modal-overlay { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:white;border-radius:20px;padding:36px;max-width:440px;width:100%;margin:0 24px; }
+.modal h3 { font-size:20px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:8px; }
+.modal p { font-size:14px;color:var(--text-secondary);margin-bottom:20px; }
+.stars-input { display:flex;gap:8px;font-size:36px;margin-bottom:16px;cursor:pointer; }
+.star { color:#E8E8E8;transition:color 0.15s; }
+.star.lit { color:#F39C12; }
+
+
+/* === Jobs (Worker) === */
+#page-12_job_worker .page-frame { /* scoped */ }
+
+.jobs-page { padding:32px; background:var(--light-grey); min-height:calc(100vh - 72px); }
+.job-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.job-detail-card { background:white;border-radius:16px;padding:24px; }
+.jdc-header { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px; }
+.jdc-title { font-size:17px;font-weight:700;color:var(--charcoal); }
+.jdc-employer { font-size:13px;color:var(--text-secondary);margin-top:3px; }
+.jdc-body { font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px; }
+.jdc-meta { display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px; }
+.jdc-actions { display:flex;gap:10px; }
+.status-flow { display:flex;align-items:center;gap:0;margin:20px 0 28px; }
+.sf-step { flex:1;text-align:center;position:relative; }
+.sf-step::after { content:'';position:absolute;top:12px;left:50%;width:100%;height:2px;background:#E8E8E8;z-index:0; }
+.sf-step:last-child::after { display:none; }
+.sf-dot { width:24px;height:24px;border-radius:50%;background:#E8E8E8;margin:0 auto 6px;position:relative;z-index:1; }
+.sf-step.done .sf-dot { background:var(--success); }
+.sf-step.active .sf-dot { background:var(--charcoal);border:3px solid var(--mint); }
+.sf-label { font-size:10px;color:var(--text-secondary); }
+.sf-step.done .sf-label, .sf-step.active .sf-label { color:var(--charcoal);font-weight:600; }
+.reject-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center; }
+.reject-modal.open { display:flex; }
+.modal { background:white;border-radius:20px;padding:36px;max-width:440px;width:100%;margin:0 24px; }
+.modal h3 { font-size:20px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:16px; }
+.reason-opt { padding:12px 14px;border:2px solid #E8E8E8;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px;color:var(--charcoal); }
+.reason-opt.selected { border-color:var(--charcoal);background:var(--light-grey); }
+
+
+/* === Chat / Messages === */
+#page-13_chat .page-frame { /* scoped */ }
+
+.chat-layout { display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 72px); }
+.chat-list { border-right:1px solid #E8E8E8;background:white;overflow-y:auto; }
+.chat-list-header { padding:20px;font-size:16px;font-weight:700;color:var(--charcoal);border-bottom:1px solid #E8E8E8; }
+.chat-item { padding:16px 20px;display:flex;gap:12px;align-items:center;cursor:pointer;border-bottom:1px solid #F1F1F1;transition:background 0.15s; }
+.chat-item:hover, .chat-item.active { background:var(--mint-light); }
+.ci-avatar { width:44px;height:44px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--charcoal);flex-shrink:0; }
+.ci-info { flex:1;min-width:0; }
+.ci-name { font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:2px; }
+.ci-preview { font-size:12px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.ci-meta { text-align:right; }
+.ci-time { font-size:11px;color:var(--text-secondary); }
+.ci-unread { width:18px;height:18px;border-radius:50%;background:var(--charcoal);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:4px; }
+.chat-area { display:flex;flex-direction:column;background:var(--light-grey); }
+.chat-header { background:white;padding:16px 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #E8E8E8; }
+.ch-av { width:40px;height:40px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--charcoal); }
+.ch-name { font-size:15px;font-weight:700;color:var(--charcoal); }
+.ch-sub { font-size:12px;color:var(--text-secondary); }
+.messages-area { flex:1;padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:12px; }
+.msg { max-width:70%;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5; }
+.msg-in { background:white;color:var(--text-primary);border-bottom-left-radius:4px;align-self:flex-start; }
+.msg-out { background:var(--charcoal);color:white;border-bottom-right-radius:4px;align-self:flex-end; }
+.msg-time { font-size:10px;opacity:0.6;margin-top:4px; }
+.chat-input-area { background:white;padding:16px 24px;display:flex;gap:12px;align-items:center;border-top:1px solid #E8E8E8; }
+.chat-input { flex:1;padding:12px 16px;border:2px solid #E8E8E8;border-radius:24px;font-size:14px;outline:none;font-family:'Inter',sans-serif; }
+.chat-input:focus { border-color:var(--mint-dark); }
+.send-btn { width:44px;height:44px;border-radius:50%;background:var(--charcoal);color:white;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center; }
+.chat-notice { text-align:center;font-size:12px;color:var(--text-secondary);background:#F1F1F1;padding:8px 16px;border-radius:20px;margin:0 auto; }
+.char-remain { font-size:11px;color:var(--text-secondary);text-align:right;padding-right:16px; }
+
+
+/* === Notifications === */
+#page-14_notifications .page-frame { /* scoped */ }
+
+.notif-page { padding:32px;background:var(--light-grey);min-height:calc(100vh - 72px); }
+.notif-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:24px; }
+.notif-header h1 { font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+.notif-list { max-width:800px; }
+.notif-item { background:white;border-radius:14px;padding:18px 20px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;border-left:4px solid transparent;transition:all 0.2s; }
+.notif-item:hover { transform:translateX(4px); }
+.notif-item.unread { border-left-color:var(--mint-dark);background:#FAFFFE; }
+.notif-item.job { border-left-color:var(--charcoal); }
+.notif-item.rating { border-left-color:#F39C12; }
+.notif-item.admin { border-left-color:var(--success); }
+.notif-item.warning { border-left-color:var(--danger); }
+.ni-icon { font-size:24px;flex-shrink:0; }
+.ni-body { flex:1; }
+.ni-title { font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:3px; }
+.ni-text { font-size:13px;color:var(--text-secondary);line-height:1.5; }
+.ni-time { font-size:11px;color:var(--text-secondary);margin-top:6px; }
+.ni-action { flex-shrink:0; }
+.unread-dot { width:8px;height:8px;border-radius:50%;background:var(--mint-dark);margin-top:6px; }
+
+
+/* === Admin Dashboard === */
+#page-15_admin .page-frame { /* scoped */ }
+
+.admin-layout { display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 72px); }
+.admin-sidebar { background:var(--charcoal);padding:28px 16px; }
+.admin-nav { list-style:none; }
+.admin-nav li a { display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s;margin-bottom:4px; }
+.admin-nav li a:hover, .admin-nav li a.active { background:rgba(161,227,216,0.15);color:var(--mint); }
+.admin-main { padding:32px;background:var(--light-grey); }
+.metrics-row { display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px; }
+.metric-card { background:white;border-radius:14px;padding:18px;text-align:center; }
+.metric-card h4 { font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px; }
+.metric-card .num { font-size:28px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+.metric-card .num.warning { color:#E67E22; }
+.metric-card .num.success { color:var(--success); }
+.section-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:16px; }
+.section-header h2 { font-size:18px;font-weight:700;color:var(--charcoal); }
+.pending-table { background:white;border-radius:16px;overflow:hidden;margin-bottom:28px; }
+.pt-header { display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1.5fr;padding:12px 20px;background:var(--light-grey);font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px; }
+.pt-row { display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid #F1F1F1;align-items:center; }
+.pt-row:last-child { border-bottom:none; }
+.pt-row:hover { background:#FAFAFA; }
+.worker-info h4 { font-size:14px;font-weight:700;color:var(--charcoal); }
+.worker-info p { font-size:12px;color:var(--text-secondary); }
+.days-waiting { font-size:13px;font-weight:700; }
+.days-waiting.urgent { color:var(--danger); }
+.days-waiting.normal { color:var(--warning); }
+.btn-review { background:var(--charcoal);color:white;border:none;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer; }
+.review-modal { display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center; }
+.review-modal.open { display:flex; }
+.review-content { background:white;border-radius:20px;padding:36px;max-width:600px;width:100%;margin:0 24px;max-height:90vh;overflow-y:auto; }
+.review-content h3 { font-size:22px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:20px; }
+.doc-preview { background:var(--light-grey);border-radius:12px;padding:20px;text-align:center;margin-bottom:16px; }
+.doc-preview .doc-icon { font-size:48px; }
+.info-row { display:flex;gap:0;border-bottom:1px solid #F1F1F1;padding:10px 0; }
+.info-label { width:160px;font-size:13px;color:var(--text-secondary);font-weight:500; }
+.info-val { font-size:13px;font-weight:600;color:var(--charcoal); }
+.review-actions { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px; }
+.btn-approve { background:var(--success);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer; }
+.btn-reject-admin { background:var(--danger);color:white;border:none;padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer; }
+.jobs-stats { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
+.job-stat { background:white;border-radius:14px;padding:18px;text-align:center; }
+.job-stat h4 { font-size:11px;color:var(--text-secondary);text-transform:uppercase;font-weight:600;margin-bottom:8px; }
+.job-stat .num { font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal); }
+
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-mark">🌉</div>
+      <div class="brand-name">WorkBridge</div>
+    </div>
+    <div class="sidebar-subtitle">UI Showcase · 15 Pages</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">All Pages</div>
+    <a href="#page-01_homepage" class="nav-item" onclick="scrollTo('01_homepage')">🏠 Homepage</a>
+<a href="#page-02_worker_register" class="nav-item" onclick="scrollTo('02_worker_register')">👷 Worker Register</a>
+<a href="#page-03_otp" class="nav-item" onclick="scrollTo('03_otp')">🔐 OTP Verification</a>
+<a href="#page-04_worker_dashboard" class="nav-item" onclick="scrollTo('04_worker_dashboard')">📊 Worker Dashboard</a>
+<a href="#page-05_worker_profile" class="nav-item" onclick="scrollTo('05_worker_profile')">👤 Worker Profile</a>
+<a href="#page-06_employer_register" class="nav-item" onclick="scrollTo('06_employer_register')">🏢 Employer Register</a>
+<a href="#page-07_login" class="nav-item" onclick="scrollTo('07_login')">🔑 Login</a>
+<a href="#page-08_find_workers" class="nav-item" onclick="scrollTo('08_find_workers')">🔍 Find Workers</a>
+<a href="#page-09_worker_public" class="nav-item" onclick="scrollTo('09_worker_public')">🪪 Worker Public Profile</a>
+<a href="#page-10_post_job" class="nav-item" onclick="scrollTo('10_post_job')">📋 Post a Job</a>
+<a href="#page-11_job_employer" class="nav-item" onclick="scrollTo('11_job_employer')">💼 Jobs (Employer)</a>
+<a href="#page-12_job_worker" class="nav-item" onclick="scrollTo('12_job_worker')">🛠️ Jobs (Worker)</a>
+<a href="#page-13_chat" class="nav-item" onclick="scrollTo('13_chat')">💬 Chat / Messages</a>
+<a href="#page-14_notifications" class="nav-item" onclick="scrollTo('14_notifications')">🔔 Notifications</a>
+<a href="#page-15_admin" class="nav-item" onclick="scrollTo('15_admin')">⚙️ Admin Dashboard</a>
+
+  </nav>
+
+  <div class="sidebar-footer">
+    WorkBridge Pakistan · Figma Export
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <div id="topbar">
+    <div class="topbar-left">
+      <span class="topbar-title">WorkBridge UI Showcase</span>
+      <span class="topbar-badge">15 Pages</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-pill">📐 Figma-ready</span>
+      <span class="topbar-pill">🚀 Vercel Deploy</span>
+    </div>
+  </div>
+
+  <div class="pages-container">
+    
+<div class="page-section" id="page-01_homepage">
+  <div class="page-label">
+    <span class="page-icon">🏠</span>
+    <span class="page-title">Homepage</span>
+    <span class="page-num">Page 1 of 15</span>
+  </div>
+  <div class="page-frame">
+    <section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>Pakistan's Trusted Platform for <span>Verified Workers</span> & <span>Reliable Jobs</span></h1>
+        <p>Connecting skilled workers with employers through CNIC-verified profiles, Urdu voice guidance, and real-time matching.</p>
+        <div class="hero-btns">
+          <a href="10_post_job.html" class="btn-primary">I Need Workers</a>
+          <a href="02_worker_register.html" class="btn-secondary">I'm Looking for Work</a>
+        </div>
+        <div class="trust-badges">
+          <span class="trust-badge">✓ CNIC Verified</span>
+          <span class="trust-badge">🔊 Urdu Accessible</span>
+          <span class="trust-badge">🆓 Free for Workers</span>
+          <span class="trust-badge">⚡ Real-Time Matching</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dash-inner">
+          <div class="dash-top">
+            <div class="dash-title">Today's Overview</div>
+            <div class="live-badge"><div class="live-dot"></div>Live</div>
+          </div>
+          <div class="metric"><div><h4>Active Workers</h4><div class="metric-num">2,840</div></div><div class="metric-icon">👷</div></div>
+          <div class="metric"><div><h4>Jobs Posted Today</h4><div class="metric-num">183</div></div><div class="metric-icon">💼</div></div>
+          <div class="metric"><div><h4>Matches Made</h4><div class="metric-num">97%</div></div><div class="metric-icon">✓</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Why Choose WorkBridge Pakistan?</h2>
+      <p class="section-sub">Trusted by thousands of workers and employers across Pakistan.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <div class="offer-icon">👷</div>
+        <h3>For Workers</h3>
+        <ul class="offer-list">
+          <li>Free Registration & Profile Creation</li>
+          <li>CNIC-Based Verification</li>
+          <li>Control Your Schedule</li>
+          <li>Direct Employer Connection</li>
+          <li>Fair Payment & Transparent Ratings</li>
+        </ul>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🏠</div>
+        <h3>For Employers</h3>
+        <ul class="offer-list">
+          <li>Access Verified Workers</li>
+          <li>Search by Service & Location</li>
+          <li>Transparent Reviews & Ratings</li>
+          <li>Quick Booking & Real-Time Updates</li>
+          <li>Trusted Background Checks</li>
+        </ul>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🛡️</div>
+        <h3>Key Features</h3>
+        <ul class="offer-list">
+          <li>Urdu Voice Navigation</li>
+          <li>Icon-Based Interface</li>
+          <li>Admin Verification</li>
+          <li>Dispute Resolution</li>
+          <li>Notification Alerts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-grey">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Getting Started is Simple</h2>
+    </div>
+    <div class="steps-tabs">
+      <button class="tab-btn active" onclick="showTab('employer',this)">For Employers</button>
+      <button class="tab-btn" onclick="showTab('worker',this)">For Workers</button>
+    </div>
+    <div id="employer-steps" class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h4>Register</h4><p>Sign up in 2 minutes with OTP verification</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4>Search</h4><p>Find workers by service, location, and date</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4>Book</h4><p>Send request & get instant confirmation</p></div>
+      <div class="step-card"><div class="step-num">4</div><h4>Review</h4><p>Rate workers and build community trust</p></div>
+    </div>
+    <div id="worker-steps" class="steps-grid" style="display:none;">
+      <div class="step-card"><div class="step-num">1</div><h4>Create Profile</h4><p>Register with CNIC and service details</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4>Get Verified</h4><p>Admin reviews and approves your profile</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4>Receive Requests</h4><p>Accept jobs that match your schedule</p></div>
+      <div class="step-card"><div class="step-num">4</div><h4>Earn & Grow</h4><p>Build ratings and expand opportunities</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Services</div>
+      <h2 class="section-title">Services Available</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="icon">🧹</div><p>Domestic Helpers</p></div>
+      <div class="service-card"><div class="icon">🚗</div><p>Drivers</p></div>
+      <div class="service-card"><div class="icon">🌱</div><p>Gardeners</p></div>
+      <div class="service-card"><div class="icon">👶</div><p>Babysitters</p></div>
+      <div class="service-card"><div class="icon">👨‍🍳</div><p>Cooks</p></div>
+      <div class="service-card"><div class="icon">⚡</div><p>Electricians</p></div>
+      <div class="service-card"><div class="icon">🔧</div><p>Plumbers</p></div>
+      <div class="service-card"><div class="icon">🛡️</div><p>Security Guards</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><h3>12K+</h3><p>Happy Companies</p></div>
+      <div class="stat"><h3>600K+</h3><p>Active Users</p></div>
+      <div class="stat"><h3>99.9%</h3><p>Uptime SLA</p></div>
+      <div class="stat"><h3>4.9★</h3><p>User Rating</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-grey">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">What Our Community Says</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"WorkBridge gave me steady work and respect. The Urdu voice feature makes it so easy to use!"</p>
+        <div class="testi-author"><div class="testi-avatar">AM</div><div><div class="testi-name">Ali Mahmood</div><div class="testi-role">Driver, Lahore</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Found a verified driver in 10 minutes. The rating system gives me real confidence in the workers."</p>
+        <div class="testi-author"><div class="testi-avatar">SB</div><div><div class="testi-name">Sara Baig</div><div class="testi-role">Employer, Karachi</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The CNIC verification makes me feel safe hiring domestic helpers for my home."</p>
+        <div class="testi-author"><div class="testi-avatar">FA</div><div><div class="testi-name">Fatima Asif</div><div class="testi-role">Employer, Islamabad</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container" style="max-width:800px;">
+    <div class="section-header">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is WorkBridge really free for workers? <span>+</span></button><div class="faq-a">Yes! Registration, profile creation, and receiving job requests are completely free for workers. We never charge workers any fees.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How does CNIC verification work? <span>+</span></button><div class="faq-a">Workers upload a photo of their CNIC during registration. Our admin team manually reviews and approves each profile within 48 business hours.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I use Urdu voice navigation? <span>+</span></button><div class="faq-a">Click the speaker icon (🔊) on any screen to hear Urdu audio instructions for that page. This helps workers with low literacy use the platform easily.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What happens if there's a dispute? <span>+</span></button><div class="faq-a">Contact our support team through the platform. We have a dedicated dispute resolution process to fairly resolve issues between workers and employers.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How are workers rated? <span>+</span></button><div class="faq-a">Employers can leave a 1–5 star rating with optional written feedback within 7 days of job completion. Ratings are displayed on worker profiles.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What payment methods are accepted? <span>+</span></button><div class="faq-a">Currently payments are arranged directly between workers and employers. Online payment integration is coming in a future update.</div></div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="container">
+    <h2>Ready to Get Started?</h2>
+    <p>Join thousands of workers and employers building trust together</p>
+    <div class="cta-btns">
+      <a href="06_employer_register.html" class="btn-secondary">Sign Up as Employer</a>
+      <a href="02_worker_register.html" class="btn-primary" style="background:white;color:var(--charcoal);">Sign Up as Worker</a>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-02_worker_register">
+  <div class="page-label">
+    <span class="page-icon">👷</span>
+    <span class="page-title">Worker Register</span>
+    <span class="page-num">Page 2 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="reg-page">
+  <div class="container">
+    <div class="reg-card">
+      <div class="reg-header">
+        <div class="section-label">Worker Registration</div>
+        <h1>Create Your Worker Profile</h1>
+        <p>Join thousands of verified workers earning through WorkBridge Pakistan</p>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-step active"><div class="step-circle">1</div><div class="step-label">Personal Info</div></div>
+        <div class="progress-step"><div class="step-circle">2</div><div class="step-label">Services</div></div>
+        <div class="progress-step"><div class="step-circle">3</div><div class="step-label">Availability</div></div>
+        <div class="progress-step"><div class="step-circle">4</div><div class="step-label">Documents</div></div>
+        <div class="progress-step"><div class="step-circle">5</div><div class="step-label">OTP Verify</div></div>
+      </div>
+
+      <div class="note">🔊 Click the Voice button above to hear instructions in Urdu</div>
+
+      <!-- Step 1: Personal Info -->
+      <div id="step1">
+        <div class="section-divider">Personal Information</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Enter your full name"></div>
+          <div class="form-group"><label>Father / Spouse Name *</label><input type="text" placeholder="Father or spouse name"></div>
+          <div class="form-group"><label>Date of Birth * (Must be 18+)</label><input type="date"></div>
+          <div class="form-group"><label>Gender *</label><select><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="form-group"><label>CNIC Number * (13 digits)</label><input type="text" placeholder="XXXXX-XXXXXXX-X" maxlength="15"></div>
+          <div class="form-group"><label>Primary Contact * (WhatsApp)</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+          <div class="form-group full"><label>Current Address *</label><input type="text" placeholder="House No, Street, Area, City"></div>
+        </div>
+
+        <div class="section-divider">Optional Information <span class="optional-tag">(not required)</span></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Secondary Contact</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="email@example.com"></div>
+          <div class="form-group full"><label>Permanent Address</label><input type="text" placeholder="If different from current"></div>
+          <div class="form-group"><label>Emergency Contact</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+          <div class="form-group"><label>Marital Status</label><select><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+        </div>
+
+        <div class="form-actions">
+          <span></span>
+          <button class="btn-primary" onclick="goStep(2)">Next: Select Services →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Services -->
+      <div id="step2" style="display:none;">
+        <div class="section-divider">Select Your Services *</div>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Choose one or more services you provide:</p>
+        <div class="service-options">
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">🧹</div><p>Cleaner</p></div>
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">🚗</div><p>Driver</p></div>
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">👶</div><p>Babysitter</p></div>
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">👨‍🍳</div><p>Cook</p></div>
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">🌱</div><p>Gardener</p></div>
+          <div class="service-opt" onclick="toggleService(this)"><div class="svc-icon">🔧</div><p>Handyman</p></div>
+        </div>
+
+        <div class="section-divider" style="margin-top:28px;">Work Preferences</div>
+        <div class="form-grid">
+          <div class="form-group"><label>Preferred City</label><select><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option><option>Faisalabad</option></select></div>
+          <div class="form-group"><label>District</label><select><option>Select district</option><option>Gulberg</option><option>DHA</option><option>Johar Town</option></select></div>
+          <div class="form-group full"><label>Maximum Travel Distance</label>
+            <select><option>5 km</option><option>10 km</option><option>20 km</option><option>30 km</option><option>50 km</option></select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-outline" onclick="goStep(1)">← Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Next: Availability →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Availability -->
+      <div id="step3" style="display:none;">
+        <div class="section-divider">Set Your Availability</div>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Select days you are available to work:</p>
+        <div class="day-slots">
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Mon</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Tue</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Wed</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Thu</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Fri</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Sat</button>
+          <button class="day-btn" onclick="this.classList.toggle('selected')">Sun</button>
+        </div>
+        <div class="form-grid" style="margin-top:16px;">
+          <div class="form-group"><label>Start Time</label><select id="start-time"></select></div>
+          <div class="form-group"><label>End Time</label><select id="end-time"></select></div>
+        </div>
+
+        <div class="section-divider" style="margin-top:20px;">Service Pricing</div>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Set your rates (PKR):</p>
+        <div class="form-grid">
+          <div class="form-group"><label>Hourly Rate (PKR)</label><input type="number" placeholder="e.g. 500"></div>
+          <div class="form-group"><label>Daily Rate (PKR)</label><input type="number" placeholder="e.g. 2000"></div>
+          <div class="form-group"><label>Monthly Rate (PKR)</label><input type="number" placeholder="e.g. 25000"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-outline" onclick="goStep(2)">← Back</button>
+          <button class="btn-primary" onclick="goStep(4)">Next: Documents →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Documents -->
+      <div id="step4" style="display:none;">
+        <div class="section-divider">Upload CNIC</div>
+        <p style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;">Upload a clear photo of your CNIC. Max size: 2MB. Format: JPG or PNG.</p>
+        <div class="upload-box" style="margin-bottom:16px;">
+          <div class="upload-icon">📄</div>
+          <p><strong>CNIC Front Image *</strong></p>
+          <p>Click to upload or drag and drop</p>
+          <p style="font-size:11px;margin-top:6px;">JPG, PNG — Max 2MB</p>
+        </div>
+        <div class="upload-box">
+          <div class="upload-icon">📄</div>
+          <p><strong>CNIC Back Image</strong> (Optional)</p>
+          <p>Click to upload or drag and drop</p>
+        </div>
+
+        <div class="note" style="margin-top:20px;">ℹ️ After submission, our admin team will review your profile within 48 business hours. You will receive a notification once approved.</div>
+
+        <div class="form-actions">
+          <button class="btn-outline" onclick="goStep(3)">← Back</button>
+          <button class="btn-primary" onclick="goStep(5)">Submit & Verify →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: OTP -->
+      <div id="step5" style="display:none;">
+        <div style="text-align:center;padding:20px 0;">
+          <div style="font-size:60px;margin-bottom:16px;">📱</div>
+          <h2 style="font-size:24px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:10px;">Verify Your Number</h2>
+          <p style="color:var(--text-secondary);margin-bottom:32px;">A 6-digit OTP has been sent to your WhatsApp number <strong>03XX-XXXXXXX</strong></p>
+          <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+            <input type="text" maxlength="1" style="width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;border-radius:12px;">
+          </div>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">OTP expires in <span style="color:var(--danger);font-weight:700;" id="timer">2:00</span></p>
+          <a href="04_worker_dashboard.html" class="btn-primary" style="display:inline-block;margin-bottom:16px;">Verify OTP</a>
+          <p style="font-size:13px;color:var(--text-secondary);">Didn't receive? <a href="#" style="color:var(--mint-dark);font-weight:600;">Resend OTP</a> (after 60 sec)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-03_otp">
+  <div class="page-label">
+    <span class="page-icon">🔐</span>
+    <span class="page-title">OTP Verification</span>
+    <span class="page-num">Page 3 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="otp-page">
+  <div class="otp-card">
+    <div class="otp-icon">📱</div>
+    <div class="section-label">Verification</div>
+    <h2>Enter OTP Code</h2>
+    <p>A 6-digit code has been sent to your WhatsApp number <strong>03XX-XXXXXXX</strong>. Enter it below to verify your account.</p>
+
+    <div class="otp-inputs">
+      <input type="text" maxlength="1" id="otp1" oninput="moveNext(this,'otp2')">
+      <input type="text" maxlength="1" id="otp2" oninput="moveNext(this,'otp3')">
+      <input type="text" maxlength="1" id="otp3" oninput="moveNext(this,'otp4')">
+      <input type="text" maxlength="1" id="otp4" oninput="moveNext(this,'otp5')">
+      <input type="text" maxlength="1" id="otp5" oninput="moveNext(this,'otp6')">
+      <input type="text" maxlength="1" id="otp6">
+    </div>
+
+    <div class="timer">Code expires in <span id="countdown">2:00</span></div>
+
+    <button class="btn-primary" style="width:100%;font-size:16px;padding:16px;" onclick="window.location.href='04_worker_dashboard.html'">Verify & Continue</button>
+
+    <div class="resend">Didn't receive the code? <a href="#" id="resend-btn" style="pointer-events:none;opacity:0.5;">Resend OTP</a> (available in <span id="resend-timer">60s</span>)</div>
+    <div class="attempts">⚠️ 3 attempts remaining</div>
+
+    <div style="margin-top:20px;padding:14px;background:var(--mint-light);border-radius:10px;font-size:13px;color:var(--charcoal);">
+      ℹ️ After verification, your profile will be submitted for admin review. You will be notified within 48 hours once approved.
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-04_worker_dashboard">
+  <div class="page-label">
+    <span class="page-icon">📊</span>
+    <span class="page-title">Worker Dashboard</span>
+    <span class="page-num">Page 4 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="dash-layout">
+  <div class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar">AM</div>
+      <div class="sidebar-name">Ali Mahmood</div>
+      <div class="sidebar-role">Driver · Lahore</div>
+      <div class="badge badge-green" style="margin-top:8px;">✓ Verified</div>
+    </div>
+
+    <div class="avail-toggle">
+      <div class="toggle-label">Availability Status</div>
+      <div class="toggle-wrap">
+        <div class="toggle-track on" id="toggle" onclick="toggleAvail()"><div class="toggle-thumb"></div></div>
+        <span class="toggle-status avail-on" id="avail-status">Available</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li><a href="#" class="active"><span class="icon">🏠</span> Dashboard</a></li>
+      <li><a href="#"><span class="icon">💼</span> Job Requests</a></li>
+      <li><a href="#"><span class="icon">📋</span> My Jobs</a></li>
+      <li><a href="13_chat.html"><span class="icon">💬</span> Messages</a></li>
+      <li><a href="14_notifications.html"><span class="icon">🔔</span> Notifications</a></li>
+      <li><a href="05_worker_profile.html"><span class="icon">👤</span> My Profile</a></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <div class="page-title">Good morning, Ali! 👋</div>
+    <div class="page-sub">Here's your overview for today, Saturday March 14</div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div><h4>Total Jobs</h4><div class="stat-num">47</div></div><div class="stat-icon">💼</div></div>
+      <div class="stat-card"><div><h4>This Month</h4><div class="stat-num">8</div></div><div class="stat-icon">📅</div></div>
+      <div class="stat-card"><div><h4>My Rating</h4><div class="stat-num">4.8★</div></div><div class="stat-icon">⭐</div></div>
+      <div class="stat-card"><div><h4>Pending</h4><div class="stat-num">2</div></div><div class="stat-icon">⏳</div></div>
+    </div>
+
+    <div class="section-title-sm">Quick Actions</div>
+    <div class="quick-btns">
+      <a href="12_job_worker.html" class="quick-btn"><div class="q-icon">✅</div><p>Mark Job Done</p></a>
+      <a href="05_worker_profile.html" class="quick-btn"><div class="q-icon">👤</div><p>Edit Profile</p></a>
+      <a href="13_chat.html" class="quick-btn"><div class="q-icon">💬</div><p>Messages</p></a>
+    </div>
+
+    <div class="section-title-sm">New Job Requests</div>
+    <div class="job-card">
+      <div class="job-info">
+        <h4>Driving — Daily Hire</h4>
+        <p>Sara Baig · DHA Phase 5, Lahore</p>
+        <div class="job-meta">
+          <span class="badge badge-yellow">⏳ Pending</span>
+          <span style="font-size:12px;color:var(--text-secondary);">📅 Mar 16, 2025 · 9:00 AM</span>
+        </div>
+      </div>
+      <div class="job-actions">
+        <button class="btn-accept">✓ Accept</button>
+        <button class="btn-reject">✗ Reject</button>
+      </div>
+    </div>
+    <div class="job-card">
+      <div class="job-info">
+        <h4>Driving — Weekly Hire</h4>
+        <p>Usman Khan · Gulberg III, Lahore</p>
+        <div class="job-meta">
+          <span class="badge badge-yellow">⏳ Pending</span>
+          <span style="font-size:12px;color:var(--text-secondary);">📅 Mar 18–24, 2025</span>
+        </div>
+      </div>
+      <div class="job-actions">
+        <button class="btn-accept">✓ Accept</button>
+        <button class="btn-reject">✗ Reject</button>
+      </div>
+    </div>
+
+    <div class="section-title-sm" style="margin-top:28px;">Recent Notifications</div>
+    <div class="notif-card">
+      <div class="notif-icon">✅</div>
+      <div class="notif-text"><h4>Job Completed</h4><p>Your job with Sara Baig has been confirmed as completed.</p><div class="notif-time">2 hours ago</div></div>
+    </div>
+    <div class="notif-card" style="border-left-color:var(--warning);">
+      <div class="notif-icon">⭐</div>
+      <div class="notif-text"><h4>New Rating</h4><p>Fatima Asif gave you 5 stars — "Very punctual and professional!"</p><div class="notif-time">Yesterday</div></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-05_worker_profile">
+  <div class="page-label">
+    <span class="page-icon">👤</span>
+    <span class="page-title">Worker Profile</span>
+    <span class="page-num">Page 5 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="profile-layout">
+  <div>
+    <div class="profile-card">
+      <div class="profile-avatar">AM</div>
+      <div class="profile-name">Ali Mahmood</div>
+      <div class="profile-service">Driver · Lahore</div>
+      <div class="badge badge-green" style="margin:0 auto 12px;">● Available</div>
+      <div class="rating-display">⭐ 4.8 <span style="font-size:14px;color:var(--text-secondary);font-weight:400;">(23 reviews)</span></div>
+      <div class="profile-stats">
+        <div class="p-stat"><h4>Jobs Done</h4><p>47</p></div>
+        <div class="p-stat"><h4>Member Since</h4><p>2024</p></div>
+      </div>
+      <div class="services-tags">
+        <span class="svc-tag">🚗 Driver</span>
+        <span class="svc-tag">🧹 Cleaner</span>
+      </div>
+      <div class="badge badge-mint">✓ CNIC Verified</div>
+    </div>
+  </div>
+
+  <div class="edit-section">
+    <h2 style="font-size:22px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:4px;">Edit Profile</h2>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:8px;">Changes to contact, availability, and pricing apply immediately.</p>
+
+    <div class="section-divider">Personal Information</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Full Name</label><input type="text" value="Ali Mahmood"></div>
+      <div class="form-group"><label>Primary Contact (WhatsApp)</label><input type="tel" value="0312-3456789"></div>
+      <div class="form-group"><label>Secondary Contact</label><input type="tel" placeholder="Optional"></div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="Optional"></div>
+      <div class="form-group full"><label>Current Address</label><input type="text" value="House 12, Street 5, DHA Phase 3, Lahore"></div>
+      <div class="form-group"><label>Preferred City</label><select><option selected>Lahore</option><option>Karachi</option><option>Islamabad</option></select></div>
+      <div class="form-group"><label>Max Travel Distance</label><select><option>10 km</option><option selected>20 km</option><option>30 km</option><option>50 km</option></select></div>
+    </div>
+
+    <div class="section-divider">Services</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div class="svc-tag" style="cursor:pointer;">🚗 Driver ✓</div>
+      <div class="svc-tag" style="cursor:pointer;">🧹 Cleaner ✓</div>
+      <div style="border:2px dashed #E8E8E8;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;">+ Add Service</div>
+    </div>
+
+    <div class="section-divider">Pricing (PKR)</div>
+    <div class="pricing-grid">
+      <div class="price-card"><label>Hourly Rate</label><input type="number" value="600"><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">per hour</div></div>
+      <div class="price-card"><label>Daily Rate</label><input type="number" value="2500"><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">per day</div></div>
+      <div class="price-card"><label>Monthly Rate</label><input type="number" value="30000"><div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">per month</div></div>
+    </div>
+
+    <div class="section-divider">Availability</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Click to toggle days on/off:</p>
+    <div class="day-slots" style="margin-bottom:16px;">
+      <button class="day-btn">Mon</button>
+      <button class="day-btn">Tue</button>
+      <button class="day-btn">Wed</button>
+      <button class="day-btn">Thu</button>
+      <button class="day-btn">Fri</button>
+      <button class="day-btn off">Sat</button>
+      <button class="day-btn off">Sun</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Start Time</label><select><option>08:00</option><option>09:00</option></select></div>
+      <div class="form-group"><label>End Time</label><select><option>17:00</option><option>18:00</option></select></div>
+    </div>
+
+    <div class="save-bar">
+      <button class="btn-outline">Cancel</button>
+      <button class="btn-primary">Save Changes</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-06_employer_register">
+  <div class="page-label">
+    <span class="page-icon">🏢</span>
+    <span class="page-title">Employer Register</span>
+    <span class="page-num">Page 6 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="auth-page">
+  <div class="auth-grid">
+    <div class="auth-left">
+      <h2>Hire <span>Verified Workers</span> with Confidence</h2>
+      <p>Join thousands of employers who trust WorkBridge for reliable, verified domestic and service workers.</p>
+      <ul class="benefit-list">
+        <li>Access CNIC-verified worker profiles</li>
+        <li>Search by service, location & availability</li>
+        <li>Transparent ratings & reviews</li>
+        <li>Real-time job request management</li>
+        <li>Direct in-app messaging</li>
+        <li>Secure & trusted platform</li>
+      </ul>
+    </div>
+    <div class="auth-right">
+      <div class="section-label">Employer Sign Up</div>
+      <h2>Create Employer Account</h2>
+      <p>Register in 2 minutes with OTP verification</p>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Phone Number * (WhatsApp)</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+      </div>
+      <div class="form-group"><label>Email Address <span style="color:var(--text-secondary);font-weight:400;">(Optional)</span></label><input type="email" placeholder="email@example.com"></div>
+      <div class="form-group"><label>Password *</label><input type="password" placeholder="Min 8 chars, 1 special char, 1 digit"><div class="pass-hint">e.g. MyPass@123</div></div>
+      <div class="form-group"><label>Confirm Password *</label><input type="password" placeholder="Repeat your password"></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="window.location.href='03_otp.html'">Create Account & Send OTP</button>
+      <div class="auth-footer">Already have an account? <a href="07_login.html">Login here</a></div>
+      <div class="auth-footer" style="margin-top:8px;">Looking for work? <a href="02_worker_register.html">Register as Worker</a></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-07_login">
+  <div class="page-label">
+    <span class="page-icon">🔑</span>
+    <span class="page-title">Login</span>
+    <span class="page-num">Page 7 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="auth-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div style="font-size:40px;margin-bottom:8px;">🌉</div>
+      <h2 style="font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:4px;">Welcome Back</h2>
+      <p style="font-size:14px;color:var(--text-secondary);">Sign in to your WorkBridge account</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setRole('worker',this)">👷 Worker</button>
+      <button class="role-tab" onclick="setRole('employer',this)">🏠 Employer</button>
+    </div>
+
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="03XX-XXXXXXX"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="Enter your password"></div>
+    <div class="forgot"><a href="#">Forgot password?</a></div>
+    <button class="btn-primary" style="width:100%;" id="login-btn" onclick="doLogin()">Login as Worker</button>
+
+    <div class="divider"><span></span><p>Don't have an account?</p><span></span></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <a href="02_worker_register.html" class="btn-secondary btn-sm" style="text-align:center;">Register as Worker</a>
+      <a href="06_employer_register.html" class="btn-outline btn-sm" style="text-align:center;">Register as Employer</a>
+    </div>
+
+    <div class="auth-footer" style="margin-top:20px;font-size:12px;">
+      By logging in you agree to our <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-08_find_workers">
+  <div class="page-label">
+    <span class="page-icon">🔍</span>
+    <span class="page-title">Find Workers</span>
+    <span class="page-num">Page 8 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="find-layout">
+  <div class="filter-panel">
+    <h3>🔍 Filter Workers</h3>
+    <div class="filter-group">
+      <label>Service Type</label>
+      <select><option value="">All Services</option><option>Driver</option><option>Cleaner</option><option>Babysitter</option><option>Cook</option><option>Gardener</option></select>
+    </div>
+    <div class="filter-group">
+      <label>City</label>
+      <select><option value="">All Cities</option><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Rawalpindi</option></select>
+    </div>
+    <div class="filter-group">
+      <label>District / Area</label>
+      <select><option value="">All Areas</option><option>DHA</option><option>Gulberg</option><option>Johar Town</option><option>Bahria Town</option></select>
+    </div>
+    <div class="filter-group">
+      <label>Availability</label>
+      <div class="avail-filters">
+        <label class="avail-opt"><input type="radio" name="avail" checked> All Workers</label>
+        <label class="avail-opt"><input type="radio" name="avail"> <span class="badge badge-green">● Available Now</span></label>
+        <label class="avail-opt"><input type="radio" name="avail"> <span class="badge badge-red">● Busy</span></label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>Available Date</label>
+      <input type="date">
+    </div>
+    <button class="btn-primary" style="width:100%;">Apply Filters</button>
+    <button class="btn-outline" style="width:100%;margin-top:10px;">Clear All</button>
+  </div>
+
+  <div class="results-area">
+    <div class="results-header">
+      <div>
+        <h2>All Verified Workers</h2>
+        <div class="results-count">Showing 24 active workers</div>
+      </div>
+      <select class="sort-select"><option>Sort: Highest Rated</option><option>Sort: Most Jobs</option><option>Sort: Nearest</option></select>
+    </div>
+
+    <div class="workers-grid">
+      <!-- Worker Card 1 -->
+      <div class="worker-card" onclick="window.location.href='09_worker_public.html'">
+        <div class="wc-top">
+          <div class="wc-avatar">AM</div>
+          <div class="wc-info">
+            <h4>Ali Mahmood</h4>
+            <p>Driver · DHA, Lahore</p>
+            <div class="wc-rating">⭐ 4.8 <span style="color:var(--text-secondary);font-weight:400;">(23 reviews)</span></div>
+          </div>
+          <div style="margin-left:auto;"><span class="badge badge-green">● Available</span></div>
+        </div>
+        <div class="wc-services"><span class="wc-service">🚗 Driver</span><span class="wc-service">🧹 Cleaner</span></div>
+        <div class="wc-meta">
+          <div class="wc-location">📍 DHA Phase 3 · 47 jobs done</div>
+          <div class="wc-actions">
+            <button class="btn-msg">💬</button>
+            <button class="btn-hire" onclick="event.stopPropagation();window.location.href='10_post_job.html'">Hire</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worker Card 2 -->
+      <div class="worker-card" onclick="window.location.href='09_worker_public.html'">
+        <div class="wc-top">
+          <div class="wc-avatar" style="background:#C4F0E9;">ZF</div>
+          <div class="wc-info">
+            <h4>Zara Fatima</h4>
+            <p>Babysitter · Gulberg, Lahore</p>
+            <div class="wc-rating">⭐ 4.9 <span style="color:var(--text-secondary);font-weight:400;">(31 reviews)</span></div>
+          </div>
+          <div style="margin-left:auto;"><span class="badge badge-green">● Available</span></div>
+        </div>
+        <div class="wc-services"><span class="wc-service">👶 Babysitter</span><span class="wc-service">👨‍🍳 Cook</span></div>
+        <div class="wc-meta">
+          <div class="wc-location">📍 Gulberg III · 31 jobs done</div>
+          <div class="wc-actions">
+            <button class="btn-msg">💬</button>
+            <button class="btn-hire" onclick="event.stopPropagation();window.location.href='10_post_job.html'">Hire</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worker Card 3 -->
+      <div class="worker-card" onclick="window.location.href='09_worker_public.html'">
+        <div class="wc-top">
+          <div class="wc-avatar" style="background:#fde8e8;">MK</div>
+          <div class="wc-info">
+            <h4>Mohammad Khan</h4>
+            <p>Gardener · Johar Town, Lahore</p>
+            <div class="wc-rating">⭐ 4.6 <span style="color:var(--text-secondary);font-weight:400;">(14 reviews)</span></div>
+          </div>
+          <div style="margin-left:auto;"><span class="badge badge-red">● Busy</span></div>
+        </div>
+        <div class="wc-services"><span class="wc-service">🌱 Gardener</span><span class="wc-service">🔧 Handyman</span></div>
+        <div class="wc-meta">
+          <div class="wc-location">📍 Johar Town · 14 jobs done</div>
+          <div class="wc-actions">
+            <button class="btn-msg">💬</button>
+            <button class="btn-hire" onclick="event.stopPropagation();window.location.href='10_post_job.html'">Hire</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worker Card 4 -->
+      <div class="worker-card" onclick="window.location.href='09_worker_public.html'">
+        <div class="wc-top">
+          <div class="wc-avatar" style="background:#fef3cd;">NA</div>
+          <div class="wc-info">
+            <h4>Nadia Akhtar</h4>
+            <p>Cook · Bahria Town, Lahore</p>
+            <div class="wc-rating">⭐ 5.0 <span style="color:var(--text-secondary);font-weight:400;">(8 reviews)</span></div>
+          </div>
+          <div style="margin-left:auto;"><span class="badge badge-green">● Available</span></div>
+        </div>
+        <div class="wc-services"><span class="wc-service">👨‍🍳 Cook</span><span class="wc-service">🧹 Cleaner</span></div>
+        <div class="wc-meta">
+          <div class="wc-location">📍 Bahria Town · 8 jobs done</div>
+          <div class="wc-actions">
+            <button class="btn-msg">💬</button>
+            <button class="btn-hire" onclick="event.stopPropagation();window.location.href='10_post_job.html'">Hire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-09_worker_public">
+  <div class="page-label">
+    <span class="page-icon">🪪</span>
+    <span class="page-title">Worker Public Profile</span>
+    <span class="page-num">Page 9 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="pub-layout">
+  <div class="pub-sidebar">
+    <div class="pub-card">
+      <div class="pub-avatar">AM</div>
+      <div class="pub-name">Ali Mahmood</div>
+      <div class="pub-sub">Driver · Lahore</div>
+      <span class="badge badge-green" style="margin-bottom:12px;">● Available Now</span>
+      <div class="pub-rating">⭐ 4.8 <span style="font-size:14px;color:var(--text-secondary);font-weight:400;">(23 reviews)</span></div>
+      <div class="pub-stats">
+        <div class="pub-stat"><h4>Jobs Done</h4><p>47</p></div>
+        <div class="pub-stat"><h4>Response</h4><p>&lt;1hr</p></div>
+      </div>
+      <div style="margin-bottom:12px;"><span class="svc-tag">🚗 Driver</span><span class="svc-tag">🧹 Cleaner</span></div>
+      <div class="badge badge-mint" style="margin-bottom:16px;">✓ CNIC Verified</div>
+      <a href="10_post_job.html" class="btn-primary" style="display:block;text-align:center;margin-bottom:10px;">Hire Ali Mahmood</a>
+      <a href="13_chat.html" class="btn-secondary" style="display:block;text-align:center;">💬 Message</a>
+      <p style="font-size:11px;color:var(--text-secondary);margin-top:12px;"><a href="07_login.html" style="color:var(--mint-dark);">Sign In</a> to contact this worker</p>
+    </div>
+
+    <div class="action-card">
+      <h3>💰 Service Rates</h3>
+      <div class="price-row"><span class="price-label">Hourly</span><span class="price-val">PKR 600/hr</span></div>
+      <div class="price-row"><span class="price-label">Daily</span><span class="price-val">PKR 2,500/day</span></div>
+      <div class="price-row"><span class="price-label">Monthly</span><span class="price-val">PKR 30,000/mo</span></div>
+    </div>
+
+    <div class="action-card">
+      <h3>📅 Availability</h3>
+      <div class="avail-days">
+        <span class="day-chip">Mon</span><span class="day-chip">Tue</span><span class="day-chip">Wed</span>
+        <span class="day-chip">Thu</span><span class="day-chip">Fri</span>
+        <span class="day-chip off">Sat</span><span class="day-chip off">Sun</span>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);">⏰ 8:00 AM – 6:00 PM</p>
+      <p style="font-size:13px;color:var(--text-secondary);">📍 Max travel: 20 km from DHA</p>
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="section-card">
+      <h3>About Ali</h3>
+      <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;">Experienced driver with 5+ years of professional driving experience in Lahore. Holds a valid driving license. Punctual, trustworthy, and familiar with all major routes in Lahore. Also available for household cleaning services.</p>
+    </div>
+
+    <div class="section-card">
+      <h3>⭐ Reviews & Ratings</h3>
+      <div style="display:flex;align-items:center;gap:24px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #F1F1F1;">
+        <div style="text-align:center;"><div style="font-size:52px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);">4.8</div><div style="font-size:20px;color:#F39C12;">★★★★★</div><div style="font-size:13px;color:var(--text-secondary);">23 reviews</div></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:12px;width:20px;">5★</span><div style="flex:1;height:8px;background:#F1F1F1;border-radius:4px;overflow:hidden;"><div style="width:78%;height:100%;background:#F39C12;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-secondary);">78%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><span style="font-size:12px;width:20px;">4★</span><div style="flex:1;height:8px;background:#F1F1F1;border-radius:4px;overflow:hidden;"><div style="width:17%;height:100%;background:#F39C12;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-secondary);">17%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;width:20px;">3★</span><div style="flex:1;height:8px;background:#F1F1F1;border-radius:4px;overflow:hidden;"><div style="width:5%;height:100%;background:#F39C12;border-radius:4px;"></div></div><span style="font-size:12px;color:var(--text-secondary);">5%</span></div>
+        </div>
+      </div>
+      <div class="review-card"><div class="review-header"><span class="review-author">Sara Baig</span><span class="review-stars">★★★★★</span></div><p class="review-text">Very punctual and professional driver. Always on time and very courteous. Highly recommended!</p><div class="review-date">March 2025</div></div>
+      <div class="review-card"><div class="review-header"><span class="review-author">Usman Khan</span><span class="review-stars">★★★★★</span></div><p class="review-text">Excellent service, knows all routes in Lahore. My family felt very safe with him.</p><div class="review-date">February 2025</div></div>
+      <div class="review-card"><div class="review-header"><span class="review-author">Fatima Asif</span><span class="review-stars">★★★★☆</span></div><p class="review-text">Good work overall, very reliable. Would hire again.</p><div class="review-date">January 2025</div></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-10_post_job">
+  <div class="page-label">
+    <span class="page-icon">📋</span>
+    <span class="page-title">Post a Job</span>
+    <span class="page-num">Page 10 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="job-page">
+  <div class="container">
+    <div class="job-grid">
+      <div class="job-form">
+        <div class="section-label">Job Request</div>
+        <h2>Send Job Request</h2>
+        <div class="sub">Fill in the details and we'll notify the worker instantly.</div>
+
+        <div class="worker-strip">
+          <div class="ws-avatar">AM</div>
+          <div class="ws-info"><h4>Ali Mahmood</h4><p>🚗 Driver · ⭐ 4.8 · DHA Lahore</p></div>
+          <span class="badge badge-green" style="margin-left:auto;">● Available</span>
+        </div>
+
+        <div class="form-group">
+          <label>Hiring Type *</label>
+          <div class="hire-types">
+            <div class="hire-type selected" onclick="selectHireType(this,'Hourly')"><div class="ht-icon">⏰</div><p>Hourly</p></div>
+            <div class="hire-type" onclick="selectHireType(this,'Daily')"><div class="ht-icon">📅</div><p>Daily</p></div>
+            <div class="hire-type" onclick="selectHireType(this,'Weekly')"><div class="ht-icon">📆</div><p>Weekly</p></div>
+            <div class="hire-type" onclick="selectHireType(this,'Monthly')"><div class="ht-icon">🗓️</div><p>Monthly</p></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group"><label>Job Date * (must be future)</label><input type="date" id="job-date" onchange="updateCost()"></div>
+          <div class="form-group"><label>Hours Needed</label><select onchange="updateCost()"><option value="1">1 hour</option><option value="2">2 hours</option><option value="4" selected>4 hours</option><option value="8">8 hours</option></select></div>
+        </div>
+
+        <div id="date-range" style="display:none;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label>Start Date *</label><input type="date"></div>
+            <div class="form-group"><label>End Date *</label><input type="date"></div>
+          </div>
+        </div>
+
+        <div class="form-group"><label>Your Location / Address *</label><input type="text" placeholder="Where do you need the worker?"></div>
+
+        <div class="form-group">
+          <label>Job Description <span style="color:var(--text-secondary);font-weight:400;">(Optional — max 300 characters)</span></label>
+          <textarea placeholder="Describe the job in detail..." maxlength="300" oninput="updateCount(this)"></textarea>
+          <div class="char-count"><span id="char-num">0</span>/300</div>
+        </div>
+
+        <div class="cost-display">
+          <div class="cost-label">Estimated Cost</div>
+          <div class="cost-amount" id="cost-amount">PKR 2,400</div>
+          <div class="cost-breakdown" id="cost-break">PKR 600/hr × 4 hours</div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <button class="btn-primary" style="width:100%;font-size:16px;padding:16px;" onclick="window.location.href='11_job_employer.html'">Send Job Request →</button>
+          <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-top:10px;">Worker has 24 hours to accept or reject your request</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="summary-card">
+          <h3>📋 Request Summary</h3>
+          <div class="sum-row"><span class="sum-label">Worker</span><span class="sum-val">Ali Mahmood</span></div>
+          <div class="sum-row"><span class="sum-label">Service</span><span class="sum-val">🚗 Driver</span></div>
+          <div class="sum-row"><span class="sum-label">Hire Type</span><span class="sum-val" id="sum-type">Hourly</span></div>
+          <div class="sum-row"><span class="sum-label">Duration</span><span class="sum-val" id="sum-dur">4 hours</span></div>
+          <div class="sum-row"><span class="sum-label">Rate</span><span class="sum-val">PKR 600/hr</span></div>
+          <div class="sum-row" style="margin-top:8px;"><span class="sum-label" style="font-weight:700;">Total Estimate</span><span class="sum-val sum-total" id="sum-total">PKR 2,400</span></div>
+        </div>
+
+        <div class="summary-card" style="margin-top:16px;">
+          <h3>ℹ️ How It Works</h3>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+            <p>1. Send your job request</p>
+            <p>2. Worker gets notified instantly</p>
+            <p>3. Worker accepts or rejects (24 hrs)</p>
+            <p>4. Job starts on your selected date</p>
+            <p>5. Worker marks job done when complete</p>
+            <p>6. You confirm & rate the worker</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-11_job_employer">
+  <div class="page-label">
+    <span class="page-icon">💼</span>
+    <span class="page-title">Jobs (Employer)</span>
+    <span class="page-num">Page 11 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="jobs-page">
+  <div class="page-header">
+    <h1>My Job Requests</h1>
+    <a href="10_post_job.html" class="btn-primary btn-sm">+ Post New Job</a>
+  </div>
+
+  <div class="status-tabs">
+    <button class="status-tab active">All Jobs</button>
+    <button class="status-tab">⏳ Requested</button>
+    <button class="status-tab">✓ Accepted</button>
+    <button class="status-tab">🔵 In Progress</button>
+    <button class="status-tab">✅ Completed</button>
+    <button class="status-tab">✗ Cancelled</button>
+  </div>
+
+  <div class="job-table">
+    <div class="table-header">
+      <span>Job Details</span><span>Worker</span><span>Status</span><span>Amount</span><span>Actions</span>
+    </div>
+    <div class="table-row">
+      <div><div class="job-name">🚗 Driving — Daily</div><div class="job-date">📅 Mar 16, 2025</div></div>
+      <div class="job-worker"><div class="mini-av">AM</div><div class="worker-name">Ali Mahmood</div></div>
+      <span class="badge badge-yellow">⏳ Requested</span>
+      <span style="font-size:14px;font-weight:700;color:var(--charcoal);">PKR 2,500</span>
+      <div class="action-btns"><button class="btn-sm-act btn-cancel" onclick="openModal('cancel')">Cancel</button><button class="btn-sm-act btn-chat" onclick="window.location.href='13_chat.html'">💬</button></div>
+    </div>
+    <div class="table-row">
+      <div><div class="job-name">🚗 Driving — Weekly</div><div class="job-date">📅 Mar 18–24, 2025</div></div>
+      <div class="job-worker"><div class="mini-av">AM</div><div class="worker-name">Ali Mahmood</div></div>
+      <span class="badge badge-green">✓ Accepted</span>
+      <span style="font-size:14px;font-weight:700;color:var(--charcoal);">PKR 15,000</span>
+      <div class="action-btns"><button class="btn-sm-act btn-chat" onclick="window.location.href='13_chat.html'">💬</button></div>
+    </div>
+    <div class="table-row">
+      <div><div class="job-name">🧹 Cleaning — Hourly</div><div class="job-date">📅 Mar 10, 2025</div></div>
+      <div class="job-worker"><div class="mini-av" style="background:#C4F0E9;">ZF</div><div class="worker-name">Zara Fatima</div></div>
+      <span class="badge" style="background:#e8f4ff;color:#1a5a9a;">🔵 In Progress</span>
+      <span style="font-size:14px;font-weight:700;color:var(--charcoal);">PKR 1,200</span>
+      <div class="action-btns"><button class="btn-sm-act btn-confirm" onclick="openModal('confirm')">Confirm Done</button><button class="btn-sm-act btn-chat">💬</button></div>
+    </div>
+    <div class="table-row">
+      <div><div class="job-name">👶 Babysitting — Daily</div><div class="job-date">📅 Mar 5, 2025</div></div>
+      <div class="job-worker"><div class="mini-av" style="background:#fde8e8;">NA</div><div class="worker-name">Nadia Akhtar</div></div>
+      <span class="badge badge-mint">✅ Completed</span>
+      <span style="font-size:14px;font-weight:700;color:var(--charcoal);">PKR 2,500</span>
+      <div class="action-btns"><button class="btn-sm-act btn-rate" onclick="openModal('rate')">⭐ Rate</button></div>
+    </div>
+    <div class="table-row">
+      <div><div class="job-name">🌱 Gardening — Hourly</div><div class="job-date">📅 Feb 28, 2025</div></div>
+      <div class="job-worker"><div class="mini-av" style="background:#fef3cd;">MK</div><div class="worker-name">Mohammad Khan</div></div>
+      <span class="badge badge-red">✗ Rejected</span>
+      <span style="font-size:14px;font-weight:700;color:var(--charcoal);">—</span>
+      <div class="action-btns"><a href="10_post_job.html" class="btn-sm-act" style="background:var(--light-grey);color:var(--charcoal);">Re-post</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Modal -->
+<div class="modal-overlay" id="modal-cancel">
+  <div class="modal">
+    <h3>Cancel Job Request?</h3>
+    <p>Are you sure you want to cancel this job request? The worker will be notified.</p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeModals()">Keep Request</button>
+      <button class="btn-primary btn-danger" style="flex:1;" onclick="closeModals()">Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal">
+    <h3>Confirm Job Completion?</h3>
+    <p>Confirm that Zara Fatima has completed the cleaning job to your satisfaction.</p>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeModals()">Not Yet</button>
+      <button class="btn-primary" style="flex:1;" onclick="closeModals();openModal('rate')">Confirm & Rate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rate Modal -->
+<div class="modal-overlay" id="modal-rate">
+  <div class="modal">
+    <h3>Rate This Worker</h3>
+    <p>How was your experience with Nadia Akhtar?</p>
+    <div class="stars-input" id="stars">
+      <span class="star" onclick="setStars(1)">★</span>
+      <span class="star" onclick="setStars(2)">★</span>
+      <span class="star" onclick="setStars(3)">★</span>
+      <span class="star" onclick="setStars(4)">★</span>
+      <span class="star" onclick="setStars(5)">★</span>
+    </div>
+    <div class="form-group"><label>Written Feedback <span style="color:var(--text-secondary);font-weight:400;">(Optional — max 300 chars)</span></label><textarea placeholder="Share your experience..." maxlength="300"></textarea></div>
+    <div style="display:flex;gap:10px;margin-top:8px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeModals()">Skip</button>
+      <button class="btn-primary" style="flex:1;" onclick="closeModals()">Submit Rating</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-12_job_worker">
+  <div class="page-label">
+    <span class="page-icon">🛠️</span>
+    <span class="page-title">Jobs (Worker)</span>
+    <span class="page-num">Page 12 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="jobs-page">
+  <h1 style="font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:6px;">My Jobs</h1>
+  <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;">Manage your incoming and active job requests</p>
+
+  <div style="font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:14px;">New Requests</div>
+  <div class="job-cards" style="margin-bottom:28px;">
+    <div class="job-detail-card">
+      <div class="jdc-header">
+        <div><div class="jdc-title">🚗 Driving — Daily Hire</div><div class="jdc-employer">Sara Baig · DHA Phase 5</div></div>
+        <span class="badge badge-yellow">⏳ Pending</span>
+      </div>
+      <div class="jdc-meta">
+        <span class="badge badge-mint">📅 Mar 16, 2025</span>
+        <span class="badge badge-mint">💰 PKR 2,500</span>
+        <span class="badge badge-mint">⏰ 9:00 AM</span>
+      </div>
+      <div class="jdc-body">Need a reliable driver for the full day. Pick up from DHA Phase 5 at 9 AM, several errands, drop off by 5 PM.</div>
+      <div class="jdc-actions">
+        <button class="btn-primary btn-sm" style="flex:1;">✓ Accept</button>
+        <button class="btn-outline btn-sm" style="flex:1;" onclick="openReject()">✗ Reject</button>
+        <a href="13_chat.html" class="btn-secondary btn-sm">💬</a>
+      </div>
+    </div>
+
+    <div class="job-detail-card">
+      <div class="jdc-header">
+        <div><div class="jdc-title">🚗 Driving — Weekly</div><div class="jdc-employer">Usman Khan · Gulberg III</div></div>
+        <span class="badge badge-yellow">⏳ Pending</span>
+      </div>
+      <div class="jdc-meta">
+        <span class="badge badge-mint">📅 Mar 18–24</span>
+        <span class="badge badge-mint">💰 PKR 15,000</span>
+      </div>
+      <div class="jdc-body">Weekly driver needed for school pick-up and office drops. 7 AM to 3 PM daily.</div>
+      <div class="jdc-actions">
+        <button class="btn-primary btn-sm" style="flex:1;">✓ Accept</button>
+        <button class="btn-outline btn-sm" style="flex:1;" onclick="openReject()">✗ Reject</button>
+        <a href="13_chat.html" class="btn-secondary btn-sm">💬</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:14px;">Active Jobs</div>
+  <div class="job-detail-card" style="margin-bottom:16px;">
+    <div class="jdc-header">
+      <div><div class="jdc-title">🧹 Cleaning — Hourly</div><div class="jdc-employer">Fatima Asif · Johar Town</div></div>
+      <span class="badge" style="background:#e8f4ff;color:#1a5a9a;">🔵 In Progress</span>
+    </div>
+    <div class="status-flow">
+      <div class="sf-step done"><div class="sf-dot"></div><div class="sf-label">Requested</div></div>
+      <div class="sf-step done"><div class="sf-dot"></div><div class="sf-label">Accepted</div></div>
+      <div class="sf-step active"><div class="sf-dot"></div><div class="sf-label">In Progress</div></div>
+      <div class="sf-step"><div class="sf-dot"></div><div class="sf-label">Awaiting Confirm</div></div>
+      <div class="sf-step"><div class="sf-dot"></div><div class="sf-label">Completed</div></div>
+    </div>
+    <div class="jdc-actions">
+      <button class="btn-primary" style="flex:1;" onclick="alert('Job marked as done! Waiting for employer confirmation.')">✅ Mark Job Done</button>
+      <a href="13_chat.html" class="btn-secondary btn-sm">💬 Message</a>
+    </div>
+  </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="reject-modal" id="reject-modal">
+  <div class="modal">
+    <h3>Reason for Rejection</h3>
+    <div class="reason-opt" onclick="selectReason(this)">Not available on this date</div>
+    <div class="reason-opt" onclick="selectReason(this)">Location too far</div>
+    <div class="reason-opt" onclick="selectReason(this)">Job type not suitable</div>
+    <div class="reason-opt" onclick="selectReason(this)">Already fully booked</div>
+    <div class="reason-opt" onclick="selectReason(this)">Rate not acceptable</div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn-outline" style="flex:1;" onclick="closeReject()">Cancel</button>
+      <button class="btn-primary" style="flex:1;" onclick="closeReject()">Submit Rejection</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-13_chat">
+  <div class="page-label">
+    <span class="page-icon">💬</span>
+    <span class="page-title">Chat / Messages</span>
+    <span class="page-num">Page 13 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="chat-layout">
+  <div class="chat-list">
+    <div class="chat-list-header">💬 Messages</div>
+    <div class="chat-item active">
+      <div class="ci-avatar">SB</div>
+      <div class="ci-info"><div class="ci-name">Sara Baig</div><div class="ci-preview">Please be on time tomorrow!</div></div>
+      <div class="ci-meta"><div class="ci-time">2:34 PM</div></div>
+    </div>
+    <div class="chat-item">
+      <div class="ci-avatar" style="background:#C4F0E9;">UK</div>
+      <div class="ci-info"><div class="ci-name">Usman Khan</div><div class="ci-preview">Can you confirm the weekly rate?</div></div>
+      <div class="ci-meta"><div class="ci-time">Yesterday</div><div class="ci-unread">2</div></div>
+    </div>
+    <div class="chat-item">
+      <div class="ci-avatar" style="background:#fde8e8;">FA</div>
+      <div class="ci-info"><div class="ci-name">Fatima Asif</div><div class="ci-preview">Great job today, thank you!</div></div>
+      <div class="ci-meta"><div class="ci-time">Mon</div></div>
+    </div>
+  </div>
+
+  <div class="chat-area">
+    <div class="chat-header">
+      <div class="ch-av">SB</div>
+      <div><div class="ch-name">Sara Baig</div><div class="ch-sub">🚗 Driving — Daily · Mar 16, 2025</div></div>
+      <div style="margin-left:auto;"><span class="badge badge-yellow">⏳ Job Pending</span></div>
+    </div>
+
+    <div class="messages-area">
+      <div class="chat-notice">Chat enabled after job request was sent · Mar 14, 2025</div>
+      <div class="msg msg-in">Hi Ali, I've sent you a job request for driving tomorrow. Please confirm if you're available.<div class="msg-time">2:20 PM</div></div>
+      <div class="msg msg-out">Hello Sara Ji! Yes, I received the request. I will be available. What time should I arrive?<div class="msg-time">2:25 PM</div></div>
+      <div class="msg msg-in">Please be there by 9:00 AM. We'll start from DHA Phase 5, Gate 3.<div class="msg-time">2:28 PM</div></div>
+      <div class="msg msg-out">Understood, I'll be there at 9:00 AM sharp. InshaAllah no issues.<div class="msg-time">2:30 PM</div></div>
+      <div class="msg msg-in">Perfect! Please be on time tomorrow! 😊<div class="msg-time">2:34 PM</div></div>
+    </div>
+
+    <div class="char-remain" id="char-remain">500 characters remaining</div>
+    <div class="chat-input-area">
+      <input class="chat-input" placeholder="Type a message... (max 500 characters)" maxlength="500" id="msg-input" oninput="updateCharCount(this)">
+      <button class="send-btn">➤</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-14_notifications">
+  <div class="page-label">
+    <span class="page-icon">🔔</span>
+    <span class="page-title">Notifications</span>
+    <span class="page-num">Page 14 of 15</span>
+  </div>
+  <div class="page-frame">
+    <div class="notif-page">
+  <div class="notif-header">
+    <h1>🔔 Notifications</h1>
+    <button class="btn-outline btn-sm">Mark All as Read</button>
+  </div>
+
+  <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Today</div>
+  <div class="notif-list">
+    <div class="notif-item unread job">
+      <div class="ni-icon">💼</div>
+      <div class="ni-body">
+        <div class="ni-title">New Job Request Received</div>
+        <div class="ni-text">Sara Baig has sent you a job request for <strong>Driving (Daily)</strong> on March 16, 2025 at DHA Phase 5, Lahore. Rate: PKR 2,500.</div>
+        <div class="ni-time">2:34 PM · 14 Mar 2025</div>
+      </div>
+      <div class="ni-action">
+        <div class="unread-dot"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+          <button class="btn-primary btn-sm" style="font-size:12px;padding:6px 12px;">✓ Accept</button>
+          <button class="btn-outline btn-sm" style="font-size:12px;padding:6px 12px;">✗ Reject</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notif-item unread rating">
+      <div class="ni-icon">⭐</div>
+      <div class="ni-body">
+        <div class="ni-title">New Rating Received</div>
+        <div class="ni-text">Fatima Asif rated you <strong>5 stars</strong> for the cleaning job on March 10. Feedback: "Very punctual and professional!"</div>
+        <div class="ni-time">10:15 AM · 14 Mar 2025</div>
+      </div>
+      <div class="ni-action"><div class="unread-dot"></div></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin:16px 0 10px;">Yesterday</div>
+
+    <div class="notif-item admin">
+      <div class="ni-icon">✅</div>
+      <div class="ni-body">
+        <div class="ni-title">Job Confirmed Complete</div>
+        <div class="ni-text">Usman Khan has confirmed your cleaning job as completed. Your total earnings for this job: PKR 1,200.</div>
+        <div class="ni-time">4:20 PM · 13 Mar 2025</div>
+      </div>
+    </div>
+
+    <div class="notif-item job">
+      <div class="ni-icon">💬</div>
+      <div class="ni-body">
+        <div class="ni-title">New Message from Sara Baig</div>
+        <div class="ni-text">"Please be on time tomorrow, we have an early start at 9 AM from DHA Phase 5."</div>
+        <div class="ni-time">2:28 PM · 13 Mar 2025</div>
+      </div>
+      <div class="ni-action"><a href="13_chat.html" class="btn-outline btn-sm" style="font-size:12px;padding:6px 12px;">Reply</a></div>
+    </div>
+
+    <div style="font-size:13px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin:16px 0 10px;">Earlier</div>
+
+    <div class="notif-item admin">
+      <div class="ni-icon">🛡️</div>
+      <div class="ni-body">
+        <div class="ni-title">Profile Approved by Admin</div>
+        <div class="ni-text">Congratulations! Your WorkBridge profile has been verified and approved. You are now visible in search results and can receive job requests.</div>
+        <div class="ni-time">9:00 AM · 10 Mar 2025</div>
+      </div>
+    </div>
+
+    <div class="notif-item warning">
+      <div class="ni-icon">⏰</div>
+      <div class="ni-body">
+        <div class="ni-title">Job Request Expired</div>
+        <div class="ni-text">A job request from Nadia Akhtar for gardening on March 8 has expired as no response was given within 24 hours.</div>
+        <div class="ni-time">8:00 AM · 9 Mar 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page-section" id="page-15_admin">
+  <div class="page-label">
+    <span class="page-icon">⚙️</span>
+    <span class="page-title">Admin Dashboard</span>
+    <span class="page-num">Page 15 of 15</span>
+  </div>
+  <div class="page-frame">
+    <header style="background:var(--charcoal);">
+  <nav class="container">
+    <a href="01_homepage.html" class="logo"><div class="logo-mark">🌉</div><div class="logo-text" style="color:white;">WorkBridge Admin</div></a>
+    <div class="nav-actions">
+      <span style="font-size:14px;color:rgba(255,255,255,0.7);">Admin Panel</span>
+      <a href="07_login.html" class="btn-secondary btn-sm">Logout</a>
+    </div>
+  </nav>
+</header>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <div style="color:rgba(255,255,255,0.5);font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px;">Menu</div>
+    <ul class="admin-nav">
+      <li><a href="#" class="active">📊 Dashboard</a></li>
+      <li><a href="#">⏳ Pending Verification</a></li>
+      <li><a href="#">👷 All Workers</a></li>
+      <li><a href="#">🏠 All Employers</a></li>
+      <li><a href="#">💼 All Jobs</a></li>
+      <li><a href="#">🔔 Reports</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+    </ul>
+  </div>
+
+  <div class="admin-main">
+    <h1 style="font-size:26px;font-weight:800;font-family:'Epilogue',sans-serif;color:var(--charcoal);margin-bottom:6px;">Admin Dashboard</h1>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;">Platform overview — Saturday, March 14, 2025</p>
+
+    <div class="metrics-row">
+      <div class="metric-card"><h4>Total Workers</h4><div class="num">2,840</div></div>
+      <div class="metric-card"><h4>Active Workers</h4><div class="num success">2,612</div></div>
+      <div class="metric-card"><h4>Total Employers</h4><div class="num">1,203</div></div>
+      <div class="metric-card"><h4>Pending Verification</h4><div class="num warning">14</div></div>
+      <div class="metric-card"><h4>Jobs Today</h4><div class="num">183</div></div>
+    </div>
+
+    <div class="section-header">
+      <h2>⏳ Pending Verification Queue <span style="background:var(--danger);color:white;padding:2px 10px;border-radius:20px;font-size:12px;margin-left:8px;">14 pending</span></h2>
+      <div style="display:flex;gap:8px;">
+        <select style="padding:8px 14px;border:2px solid #E8E8E8;border-radius:8px;font-size:13px;">
+          <option>Sort: Oldest First</option>
+          <option>Sort: Newest First</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pending-table">
+      <div class="pt-header">
+        <span>Worker</span><span>Services</span><span>Submitted</span><span>Waiting</span><span>Action</span>
+      </div>
+      <div class="pt-row">
+        <div class="worker-info"><h4>Tariq Mehmood</h4><p>📞 0312-9876543 · Lahore</p></div>
+        <div><span class="badge badge-mint">🚗 Driver</span></div>
+        <span style="font-size:13px;color:var(--text-secondary);">Mar 10, 2025</span>
+        <span class="days-waiting urgent">4 days</span>
+        <button class="btn-review" onclick="openReview('Tariq Mehmood')">Review Profile</button>
+      </div>
+      <div class="pt-row">
+        <div class="worker-info"><h4>Amna Bibi</h4><p>📞 0333-1234567 · Karachi</p></div>
+        <div><span class="badge badge-mint">🧹 Cleaner</span></div>
+        <span style="font-size:13px;color:var(--text-secondary);">Mar 11, 2025</span>
+        <span class="days-waiting urgent">3 days</span>
+        <button class="btn-review" onclick="openReview('Amna Bibi')">Review Profile</button>
+      </div>
+      <div class="pt-row">
+        <div class="worker-info"><h4>Bilal Hassan</h4><p>📞 0300-5554433 · Islamabad</p></div>
+        <div><span class="badge badge-mint">🌱 Gardener</span> <span class="badge badge-mint">🔧 Handyman</span></div>
+        <span style="font-size:13px;color:var(--text-secondary);">Mar 13, 2025</span>
+        <span class="days-waiting normal">1 day</span>
+        <button class="btn-review" onclick="openReview('Bilal Hassan')">Review Profile</button>
+      </div>
+      <div class="pt-row">
+        <div class="worker-info"><h4>Sana Akhtar</h4><p>📞 0345-7778889 · Lahore</p></div>
+        <div><span class="badge badge-mint">👶 Babysitter</span></div>
+        <span style="font-size:13px;color:var(--text-secondary);">Mar 14, 2025</span>
+        <span class="days-waiting normal">&lt;1 day</span>
+        <button class="btn-review" onclick="openReview('Sana Akhtar')">Review Profile</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>📊 Job Statistics</h2>
+      <select style="padding:8px 14px;border:2px solid #E8E8E8;border-radius:8px;font-size:13px;"><option>This Week</option><option>This Month</option><option>Today</option></select>
+    </div>
+    <div class="jobs-stats">
+      <div class="job-stat"><h4>Total Jobs</h4><div class="num">1,284</div></div>
+      <div class="job-stat"><h4>Completed</h4><div class="num success" style="color:var(--success);">947</div></div>
+      <div class="job-stat"><h4>In Progress</h4><div class="num" style="color:#1a5a9a;">183</div></div>
+      <div class="job-stat"><h4>Cancelled/Expired</h4><div class="num" style="color:var(--danger);">154</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="review-modal" id="review-modal">
+  <div class="review-content">
+    <h3>🔍 Review Worker Profile</h3>
+    <p id="review-name" style="font-size:16px;font-weight:700;color:var(--charcoal);margin-bottom:16px;"></p>
+
+    <div class="doc-preview">
+      <div class="doc-icon">🪪</div>
+      <p style="font-size:14px;font-weight:600;color:var(--charcoal);margin-top:8px;">CNIC Front Image</p>
+      <p style="font-size:12px;color:var(--text-secondary);">Click to view full size</p>
+    </div>
+
+    <div class="info-row"><span class="info-label">Full Name</span><span class="info-val" id="rv-name">—</span></div>
+    <div class="info-row"><span class="info-label">CNIC Number</span><span class="info-val">35202-1234567-8</span></div>
+    <div class="info-row"><span class="info-label">Contact</span><span class="info-val">0312-9876543</span></div>
+    <div class="info-row"><span class="info-label">Services</span><span class="info-val">🚗 Driver</span></div>
+    <div class="info-row"><span class="info-label">Location</span><span class="info-val">DHA Phase 3, Lahore</span></div>
+    <div class="info-row"><span class="info-label">Submitted</span><span class="info-val">March 10, 2025</span></div>
+
+    <div id="reject-reason-area" style="display:none;margin-top:16px;">
+      <div class="form-group">
+        <label>Rejection Reason * (minimum 20 characters)</label>
+        <textarea id="rejection-reason" placeholder="Explain why this profile is being rejected..." minlength="20"></textarea>
+      </div>
+    </div>
+
+    <div class="review-actions">
+      <button class="btn-approve" onclick="closeReview()">✓ Approve Worker</button>
+      <button class="btn-reject-admin" onclick="showRejectReason()">✗ Reject</button>
+    </div>
+    <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeReview()">Cancel</button>
+  </div>
+</div>
+  </div>
+</div>
+
+  </div>
+</main>
+
+<script>
+function scrollTo(slug) {
+  const el = document.getElementById('page-' + slug);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Update active nav item
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+// Highlight active nav item on scroll
+const sections = document.querySelectorAll('.page-section');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(n => {
+        n.classList.remove('active');
+        if (n.getAttribute('href') === '#' + id) {
+          n.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(s => observer.observe(s));
+
+// FAQ toggle (from homepage)
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('faq-q')) {
+    const ans = e.target.nextElementSibling;
+    if (ans) ans.classList.toggle('open');
+    e.target.querySelector('.faq-icon') && (e.target.querySelector('.faq-icon').textContent = ans.classList.contains('open') ? '−' : '+');
+  }
+});
+
+// Tab toggle (from homepage)
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('tab-btn')) {
+    const parent = e.target.closest('.steps-tabs');
+    if (parent) {
+      parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+    }
+  }
+});
+</script>
+</body>
+</html>
